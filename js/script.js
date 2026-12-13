@@ -20,7 +20,7 @@ if (roleForm) {
     if (role === "teacher") {
       window.location.href = "teacher-setup.html";
     } else {
-      window.location.href = "index.html";
+      window.location.href = "home.html";
     }
   });
 }
