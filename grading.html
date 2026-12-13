@@ -4,21 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Grading | LearnHub</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <nav class="navbar">
-    <a href="dashboard.html" class="logo">LearnHub</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="students.html">Students</a>
-    <a href="grading.html" class="active">Grading</a>
-    <a href="space.html">My Space</a>
-    <span class="spacer"></span>
-    <span class="tag">Teacher</span>
-  </nav>
-
-  <main class="container">
+  <div class="app-shell teacher-app">
+    <aside class="sidebar" aria-label="Teacher navigation">
+      <a href="dashboard.html" class="sidebar-brand"><span class="brand-mark">L</span>LearnHub</a>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">⌂</span>Dashboard</a>
+        <a href="students.html" class="sidebar-link"><span class="sidebar-icon">♙</span>Students</a>
+        <a href="grading.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">✓</span>Grading</a>
+        <a href="space.html" class="sidebar-link"><span class="sidebar-icon">◉</span>My Space</a>
+        <a href="add-course.html" class="sidebar-link"><span class="sidebar-icon">＋</span>Add course</a>
+      </nav>
+      <a href="index.html" class="sidebar-logout"><span class="sidebar-icon">↪</span>Logout</a>
+    </aside>
+    <div class="app-page">
+      <header class="topbar">
+        <span class="topbar-title">Grading</span>
+        <div class="topbar-actions"><button type="button" class="notification-button" aria-label="Notifications">♧</button><div class="topbar-user"><span class="user-avatar">SA</span><span class="user-details"><strong>Dr. Sara Ali</strong><small>Teacher</small></span></div></div>
+      </header>
+  <main class="container app-content">
     <h1>Intro to Physics · Grading</h1>
 
     <div class="two-cols grading-layout">
@@ -51,7 +57,8 @@
       </div>
     </div>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    </div>
+  </div>
   <script src="js/script.js"></script>
 </body>
 </html>

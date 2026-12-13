@@ -7,17 +7,24 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <nav class="navbar">
-    <a href="dashboard.html" class="logo">LearnHub</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="students.html">Students</a>
-    <a href="grading.html">Grading</a>
-    <a href="space.html">My Space</a>
-    <span class="spacer"></span>
-    <span class="tag">Teacher</span>
-  </nav>
-
-  <main class="container reading-width">
+  <div class="app-shell teacher-app">
+    <aside class="sidebar" aria-label="Teacher navigation">
+      <a href="dashboard.html" class="sidebar-brand"><span class="brand-mark">L</span>LearnHub</a>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">⌂</span>Dashboard</a>
+        <a href="students.html" class="sidebar-link"><span class="sidebar-icon">♙</span>Students</a>
+        <a href="grading.html" class="sidebar-link"><span class="sidebar-icon">✓</span>Grading</a>
+        <a href="space.html" class="sidebar-link"><span class="sidebar-icon">◉</span>My Space</a>
+        <a href="add-course.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">＋</span>Add course</a>
+      </nav>
+      <a href="index.html" class="sidebar-logout"><span class="sidebar-icon">↪</span>Logout</a>
+    </aside>
+    <div class="app-page">
+      <header class="topbar">
+        <span class="topbar-title">Add course</span>
+        <div class="topbar-actions"><button type="button" class="notification-button" aria-label="Notifications">♧</button><div class="topbar-user"><span class="user-avatar">SA</span><span class="user-details"><strong>Dr. Sara Ali</strong><small>Teacher</small></span></div></div>
+      </header>
+  <main class="container app-content reading-width">
     <h1>Add a course</h1>
     <p class="muted">Add course details and set the repeating weekly session time.</p>
 
@@ -66,6 +73,8 @@
       </div>
     </form>
   </main>
+    </div>
+  </div>
   <script src="js/script.js"></script>
 </body>
 </html>

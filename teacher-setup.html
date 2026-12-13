@@ -4,47 +4,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Teacher setup | LearnHub</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="auth">
     <div class="auth-form">
       <p class="logo">LearnHub</p>
-      <p class="muted">Step 3 of 3 · Teachers only</p>
-      <h1>What do you teach?</h1>
-      <form id="teacherSetupForm" action="dashboard.html">
-        <fieldset class="teacher-subject-options">
-          <legend>Subjects</legend>
+      <div class="auth-card">
+        <p class="muted">Step 3 of 3 · Teachers only</p>
+        <h1>What do you teach?</h1>
+        <form id="teacherSetupForm" action="dashboard.html">
+          <fieldset class="teacher-subject-options">
+            <legend>Subjects</legend>
+            <div class="chips">
+              <label class="check"><input type="checkbox" name="subjects" value="Physics"> Physics</label>
+              <label class="check"><input type="checkbox" name="subjects" value="Math"> Math</label>
+              <label class="check"><input type="checkbox" name="subjects" value="English"> English</label>
+            </div>
+          </fieldset>
+
+          <strong>Levels / years</strong>
           <div class="chips">
-            <label class="check"><input type="checkbox" name="subjects" value="Physics"> Physics</label>
-            <label class="check"><input type="checkbox" name="subjects" value="Math"> Math</label>
-            <label class="check"><input type="checkbox" name="subjects" value="English"> English</label>
+            <label class="check"><input type="checkbox" name="level"> Primary</label>
+            <label class="check"><input type="checkbox" name="level"> Preparatory</label>
+            <label class="check"><input type="checkbox" name="level"> Secondary</label>
+            <label class="check"><input type="checkbox" name="level"> University</label>
           </div>
-        </fieldset>
 
-        <strong>Levels / years</strong>
-        <div class="chips">
-          <label class="check"><input type="checkbox" name="level"> Primary</label>
-          <label class="check"><input type="checkbox" name="level"> Preparatory</label>
-          <label class="check"><input type="checkbox" name="level"> Secondary</label>
-          <label class="check"><input type="checkbox" name="level"> University</label>
-        </div>
+          <strong>I teach as</strong>
+          <div class="teaching-types">
+            <label class="check"><input type="radio" name="type" required> School teacher (basic stages)</label>
+            <label class="check"><input type="radio" name="type"> University professor</label>
+          </div>
 
-        <strong>I teach as</strong>
-        <div class="teaching-types">
-          <label class="check"><input type="radio" name="type" required> School teacher (basic stages)</label>
-          <label class="check"><input type="radio" name="type"> University professor</label>
-        </div>
-
-        <button type="submit" class="btn">Finish</button>
-      </form>
+          <button type="submit" class="btn">Finish</button>
+        </form>
+      </div>
     </div>
     <div class="auth-image">
       <img src="images/auth.jpg" alt="Students learning">
     </div>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
