@@ -13,10 +13,15 @@
       <p class="logo">LearnHub</p>
       <p class="muted">Step 3 of 3 · Teachers only</p>
       <h1>What do you teach?</h1>
-      <form action="space.html">
-        <label>Subjects
-          <input type="text" name="subjects" placeholder="e.g. Physics, Math" required>
-        </label>
+      <form id="teacherSetupForm" action="dashboard.html">
+        <fieldset class="teacher-subject-options">
+          <legend>Subjects</legend>
+          <div class="chips">
+            <label class="check"><input type="checkbox" name="subjects" value="Physics"> Physics</label>
+            <label class="check"><input type="checkbox" name="subjects" value="Math"> Math</label>
+            <label class="check"><input type="checkbox" name="subjects" value="English"> English</label>
+          </div>
+        </fieldset>
 
         <strong>Levels / years</strong>
         <div class="chips">
@@ -32,7 +37,7 @@
           <label class="check"><input type="radio" name="type"> University professor</label>
         </div>
 
-        <button type="submit" class="btn">Create my Space</button>
+        <button type="submit" class="btn">Finish</button>
       </form>
     </div>
     <div class="auth-image">

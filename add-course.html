@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Course | LearnHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="dashboard.html" class="logo">LearnHub</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="students.html">Students</a>
+    <a href="grading.html">Grading</a>
+    <a href="space.html">My Space</a>
+    <span class="spacer"></span>
+    <span class="tag">Teacher</span>
+  </nav>
+
+  <main class="container reading-width">
+    <h1>Add a course</h1>
+    <p class="muted">Add course details and set the repeating weekly session time.</p>
+
+    <form id="addCourseForm" class="card card-body teacher-course-form" action="dashboard.html">
+      <label for="courseTitle">Course title
+        <input id="courseTitle" name="title" type="text" placeholder="e.g. Intro to Physics" required>
+      </label>
+
+      <label for="courseSubject">Subject
+        <select id="courseSubject" name="subject" required>
+          <option value="" selected disabled>Choose a subject</option>
+          <option value="Physics">Physics</option>
+          <option value="Math">Math</option>
+          <option value="English">English</option>
+        </select>
+      </label>
+
+      <label for="courseDescription">Description
+        <textarea id="courseDescription" name="description" rows="4" placeholder="What will students learn?" required></textarea>
+      </label>
+
+      <label for="courseImage">Course image
+        <input id="courseImage" name="image" type="file" accept="image/*">
+      </label>
+
+      <fieldset class="session-days">
+        <legend>Weekly session days</legend>
+        <div class="session-day-options">
+          <label><input type="checkbox" name="sessionDay" value="Sunday"> Sunday</label>
+          <label><input type="checkbox" name="sessionDay" value="Monday"> Monday</label>
+          <label><input type="checkbox" name="sessionDay" value="Tuesday"> Tuesday</label>
+          <label><input type="checkbox" name="sessionDay" value="Wednesday"> Wednesday</label>
+          <label><input type="checkbox" name="sessionDay" value="Thursday"> Thursday</label>
+          <label><input type="checkbox" name="sessionDay" value="Friday"> Friday</label>
+          <label><input type="checkbox" name="sessionDay" value="Saturday"> Saturday</label>
+        </div>
+      </fieldset>
+
+      <label for="sessionTime">Session time
+        <input id="sessionTime" name="sessionTime" type="time" required>
+      </label>
+
+      <div class="teacher-form-actions">
+        <a href="dashboard.html" class="btn btn-outline">Cancel</a>
+        <button type="submit" class="btn">Publish course</button>
+      </div>
+    </form>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

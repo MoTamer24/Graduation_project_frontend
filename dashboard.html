@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard | LearnHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="dashboard.html" class="logo">LearnHub</a>
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="students.html">Students</a>
+    <a href="grading.html">Grading</a>
+    <a href="space.html">My Space</a>
+    <span class="spacer"></span>
+    <span class="tag">Teacher</span>
+  </nav>
+
+  <main class="container">
+    <section class="teacher-welcome">
+      <div>
+        <h1>Welcome back, Sara</h1>
+        <p class="muted">Here is what is happening with your courses this week.</p>
+      </div>
+      <a href="add-course.html" class="btn">Add course</a>
+    </section>
+
+    <section class="teacher-stats" aria-label="Teaching overview">
+      <article class="card teacher-stat">
+        <span class="muted">Ongoing courses</span>
+        <strong>3</strong>
+      </article>
+      <article class="card teacher-stat">
+        <span class="muted">Enrolled students</span>
+        <strong>48</strong>
+      </article>
+      <article class="card teacher-stat">
+        <span class="muted">Waiting for grading</span>
+        <strong>7</strong>
+      </article>
+    </section>
+
+    <section class="teacher-section" aria-labelledby="ongoing-heading">
+      <div class="teacher-section-heading">
+        <div>
+          <h2 id="ongoing-heading">My ongoing courses</h2>
+          <p class="muted">Your active classes and their weekly sessions.</p>
+        </div>
+        <a href="add-course.html" class="btn btn-outline">Add course</a>
+      </div>
+
+      <div class="teacher-course-grid">
+        <article class="card teacher-course-card">
+          <img class="cover" src="images/course-1.jpg" alt="Physics course">
+          <div class="card-body">
+            <p><span class="tag">Physics</span> <span class="tag tag-gray">Ongoing</span></p>
+            <h3>Intro to Physics</h3>
+            <p class="muted">Sun &amp; Tue · 6:00 PM</p>
+            <p class="teacher-course-count"><strong>24</strong> students</p>
+            <div class="teacher-course-actions">
+              <a href="students.html" class="btn btn-outline">Students</a>
+              <a href="grading.html" class="btn">Grading</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card teacher-course-card">
+          <img class="cover" src="images/course-2.jpg" alt="Algebra course">
+          <div class="card-body">
+            <p><span class="tag">Math</span> <span class="tag tag-gray">Ongoing</span></p>
+            <h3>Algebra Basics</h3>
+            <p class="muted">Mon &amp; Wed · 5:00 PM</p>
+            <p class="teacher-course-count"><strong>16</strong> students</p>
+            <div class="teacher-course-actions">
+              <a href="students.html" class="btn btn-outline">Students</a>
+              <a href="grading.html" class="btn">Grading</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card teacher-course-card">
+          <img class="cover" src="images/course-3.jpg" alt="English course">
+          <div class="card-body">
+            <p><span class="tag">English</span> <span class="tag tag-gray">Ongoing</span></p>
+            <h3>English Grammar</h3>
+            <p class="muted">Thu · 7:00 PM</p>
+            <p class="teacher-course-count"><strong>8</strong> students</p>
+            <div class="teacher-course-actions">
+              <a href="students.html" class="btn btn-outline">Students</a>
+              <a href="grading.html" class="btn">Grading</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="teacher-section" aria-labelledby="week-heading">
+      <div class="teacher-section-heading">
+        <div>
+          <h2 id="week-heading">This week</h2>
+          <p class="muted">Your repeating weekly course sessions.</p>
+        </div>
+      </div>
+
+      <div class="teacher-calendar-wrap">
+        <table class="teacher-calendar">
+          <caption>Weekly teacher course sessions by day and hour</caption>
+          <thead>
+            <tr>
+              <th scope="col">Time</th>
+              <th scope="col" data-weekday="0">Sun</th>
+              <th scope="col" data-weekday="1">Mon</th>
+              <th scope="col" data-weekday="2">Tue</th>
+              <th scope="col" data-weekday="3">Wed</th>
+              <th scope="col" data-weekday="4">Thu</th>
+              <th scope="col" data-weekday="5">Fri</th>
+              <th scope="col" data-weekday="6">Sat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">4:00 PM</th>
+              <td data-weekday="0"></td>
+              <td data-weekday="1"></td>
+              <td data-weekday="2"></td>
+              <td data-weekday="3"></td>
+              <td data-weekday="4"></td>
+              <td data-weekday="5"></td>
+              <td data-weekday="6"></td>
+            </tr>
+            <tr>
+              <th scope="row">5:00 PM</th>
+              <td data-weekday="0"></td>
+              <td data-weekday="1"><span class="calendar-session">Algebra Basics</span></td>
+              <td data-weekday="2"></td>
+              <td data-weekday="3"><span class="calendar-session">Algebra Basics</span></td>
+              <td data-weekday="4"></td>
+              <td data-weekday="5"></td>
+              <td data-weekday="6"></td>
+            </tr>
+            <tr>
+              <th scope="row">6:00 PM</th>
+              <td data-weekday="0"><span class="calendar-session">Intro to Physics</span></td>
+              <td data-weekday="1"></td>
+              <td data-weekday="2"><span class="calendar-session">Intro to Physics</span></td>
+              <td data-weekday="3"></td>
+              <td data-weekday="4"></td>
+              <td data-weekday="5"></td>
+              <td data-weekday="6"></td>
+            </tr>
+            <tr>
+              <th scope="row">7:00 PM</th>
+              <td data-weekday="0"></td>
+              <td data-weekday="1"></td>
+              <td data-weekday="2"></td>
+              <td data-weekday="3"></td>
+              <td data-weekday="4"><span class="calendar-session">English Grammar</span></td>
+              <td data-weekday="5"></td>
+              <td data-weekday="6"></td>
+            </tr>
+            <tr>
+              <th scope="row">8:00 PM</th>
+              <td data-weekday="0"></td>
+              <td data-weekday="1"></td>
+              <td data-weekday="2"></td>
+              <td data-weekday="3"></td>
+              <td data-weekday="4"></td>
+              <td data-weekday="5"></td>
+              <td data-weekday="6"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

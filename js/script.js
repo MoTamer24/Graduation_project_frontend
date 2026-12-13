@@ -59,3 +59,53 @@ if (saveGrades) {
     alert("Grades saved");
   });
 }
+
+// 5) Teacher dashboard: highlight today's calendar column
+const calendarCells = document.querySelectorAll("[data-weekday]");
+if (calendarCells.length > 0) {
+  const today = new Date().getDay();
+
+  calendarCells.forEach(function (cell) {
+    if (Number(cell.dataset.weekday) === today) {
+      cell.classList.add("today-column");
+    }
+  });
+}
+
+// 6) Students page: show students from the selected course
+const courseFilter = document.getElementById("courseFilter");
+if (courseFilter) {
+  const studentRows = document.querySelectorAll(".student-record");
+
+  courseFilter.addEventListener("change", function () {
+    studentRows.forEach(function (row) {
+      row.hidden = courseFilter.value !== "all" && row.dataset.course !== courseFilter.value;
+    });
+  });
+}
+
+// 7) Add course page: require at least one weekly session day
+const addCourseForm = document.getElementById("addCourseForm");
+if (addCourseForm) {
+  addCourseForm.addEventListener("submit", function (event) {
+    const selectedDays = document.querySelectorAll('input[name="sessionDay"]:checked');
+
+    if (selectedDays.length === 0) {
+      event.preventDefault();
+      alert("Choose at least one weekly session day.");
+    }
+  });
+}
+
+// 8) Teacher setup: require at least one subject
+const teacherSetupForm = document.getElementById("teacherSetupForm");
+if (teacherSetupForm) {
+  teacherSetupForm.addEventListener("submit", function (event) {
+    const selectedSubjects = document.querySelectorAll('input[name="subjects"]:checked');
+
+    if (selectedSubjects.length === 0) {
+      event.preventDefault();
+      alert("Choose at least one subject.");
+    }
+  });
+}

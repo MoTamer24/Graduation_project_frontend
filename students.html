@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students | LearnHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="dashboard.html" class="logo">LearnHub</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="students.html" class="active">Students</a>
+    <a href="grading.html">Grading</a>
+    <a href="space.html">My Space</a>
+    <span class="spacer"></span>
+    <span class="tag">Teacher</span>
+  </nav>
+
+  <main class="container">
+    <div class="teacher-section-heading students-heading">
+      <div>
+        <h1>My students</h1>
+        <p class="muted">Students enrolled in your ongoing courses.</p>
+      </div>
+      <label class="student-filter" for="courseFilter">Filter by course
+        <select id="courseFilter">
+          <option value="all">All courses</option>
+          <option value="physics">Intro to Physics</option>
+          <option value="algebra">Algebra Basics</option>
+          <option value="english">English Grammar</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="teacher-table-wrap">
+      <table class="teacher-table">
+        <thead>
+          <tr>
+            <th scope="col">Student name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Course</th>
+            <th scope="col">Enrolled date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="student-record" data-course="physics">
+            <td>Ahmed Khalil</td>
+            <td>ahmed.khalil@example.com</td>
+            <td>Intro to Physics</td>
+            <td>12 Sep 2026</td>
+          </tr>
+          <tr class="student-record" data-course="physics">
+            <td>Mona Samir</td>
+            <td>mona.samir@example.com</td>
+            <td>Intro to Physics</td>
+            <td>14 Sep 2026</td>
+          </tr>
+          <tr class="student-record" data-course="physics">
+            <td>Youssef Tarek</td>
+            <td>youssef.tarek@example.com</td>
+            <td>Intro to Physics</td>
+            <td>18 Sep 2026</td>
+          </tr>
+          <tr class="student-record" data-course="algebra">
+            <td>Layla Mahmoud</td>
+            <td>layla.mahmoud@example.com</td>
+            <td>Algebra Basics</td>
+            <td>10 Sep 2026</td>
+          </tr>
+          <tr class="student-record" data-course="algebra">
+            <td>Karim Nabil</td>
+            <td>karim.nabil@example.com</td>
+            <td>Algebra Basics</td>
+            <td>15 Sep 2026</td>
+          </tr>
+          <tr class="student-record" data-course="english">
+            <td>Nour Hassan</td>
+            <td>nour.hassan@example.com</td>
+            <td>English Grammar</td>
+            <td>20 Sep 2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
