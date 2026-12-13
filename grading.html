@@ -24,39 +24,88 @@
         <span class="topbar-title">Grading</span>
         <div class="topbar-actions"><button type="button" class="notification-button" aria-label="Notifications">♧</button><div class="topbar-user"><span class="user-avatar">SA</span><span class="user-details"><strong>Dr. Sara Ali</strong><small>Teacher</small></span></div></div>
       </header>
-  <main class="container app-content">
-    <h1>Intro to Physics · Grading</h1>
-
-    <div class="two-cols grading-layout">
-      <div class="card card-body">
-        <h2>Students</h2>
-        <div class="student">Ahmed K. <span class="tag tag-gray">Pending</span></div>
-        <div class="student">Mona S. <span class="tag">Graded</span></div>
-        <div class="student">Youssef T. <span class="tag tag-warn">Late task</span></div>
-      </div>
-
-      <div class="stack">
-        <div class="card card-body">
-          <h2>Ahmed K. · Quiz 1, Question 2 (written)</h2>
-          <p class="muted">Answer: Force equals mass times acceleration...</p>
-          <div class="grade-row">
-            <input type="text" class="score-input" placeholder="/ 5" aria-label="Points">
-            <input type="text" placeholder="Note for student" aria-label="Note">
+      <main class="container app-content">
+        <div class="teacher-section-heading grading-heading">
+          <div>
+            <h1>Student submissions</h1>
+            <p class="muted">Choose a student's quiz or assignment to review and grade it.</p>
+          </div>
+          <div class="grading-filters" aria-label="Filter submissions">
+            <label for="gradingCourseFilter">Course
+              <select id="gradingCourseFilter">
+                <option value="all">All courses</option>
+                <option value="physics">Intro to Physics</option>
+                <option value="algebra">Algebra Basics</option>
+                <option value="english">English Grammar</option>
+              </select>
+            </label>
+            <label for="gradingTypeFilter">Type
+              <select id="gradingTypeFilter">
+                <option value="all">All work</option>
+                <option value="quiz">Quizzes</option>
+                <option value="assignment">Assignments</option>
+              </select>
+            </label>
           </div>
         </div>
 
-        <div class="card card-body">
-          <h2>Task 1 · report.pdf</h2>
-          <div class="grade-row">
-            <input type="text" class="score-input" placeholder="/ 20" aria-label="Score">
-            <input type="text" placeholder="Note for student" aria-label="Note">
-          </div>
-        </div>
+        <div class="submission-list" id="submissionList">
+          <a class="submission-card" href="submission.html?id=physics-quiz-ahmed" data-submission-course="physics" data-submission-type="quiz">
+            <span class="submission-card-main">
+              <span class="submission-labels"><span class="tag">Quiz</span><span class="tag tag-warn">Pending</span></span>
+              <strong class="submission-title">Quiz 1 · Question 2</strong>
+              <span class="submission-student">Ahmed Khalil · Intro to Physics</span>
+            </span>
+            <span class="submission-card-meta"><span>Submitted Dec 12, 2026</span><span class="submission-arrow" aria-hidden="true">→</span></span>
+          </a>
 
-        <button class="btn" id="saveGrades">Save grades</button>
-      </div>
-    </div>
-  </main>
+          <a class="submission-card" href="submission.html?id=physics-assignment-mona" data-submission-course="physics" data-submission-type="assignment">
+            <span class="submission-card-main">
+              <span class="submission-labels"><span class="tag tag-blue">Assignment</span><span class="tag tag-warn">Pending</span></span>
+              <strong class="submission-title">Lab report · Motion and forces</strong>
+              <span class="submission-student">Mona Samir · Intro to Physics</span>
+            </span>
+            <span class="submission-card-meta"><span>Submitted Dec 11, 2026</span><span class="submission-arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="submission-card" href="submission.html?id=physics-assignment-youssef" data-submission-course="physics" data-submission-type="assignment">
+            <span class="submission-card-main">
+              <span class="submission-labels"><span class="tag tag-blue">Assignment</span><span class="tag tag-warn">Late</span></span>
+              <strong class="submission-title">Motion analysis worksheet</strong>
+              <span class="submission-student">Youssef Tarek · Intro to Physics</span>
+            </span>
+            <span class="submission-card-meta"><span>Submitted Dec 10, 2026</span><span class="submission-arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="submission-card" href="submission.html?id=algebra-quiz-layla" data-submission-course="algebra" data-submission-type="quiz">
+            <span class="submission-card-main">
+              <span class="submission-labels"><span class="tag">Quiz</span><span class="tag tag-warn">Pending</span></span>
+              <strong class="submission-title">Algebra quiz · Linear equations</strong>
+              <span class="submission-student">Layla Mahmoud · Algebra Basics</span>
+            </span>
+            <span class="submission-card-meta"><span>Submitted Dec 13, 2026</span><span class="submission-arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="submission-card" href="submission.html?id=algebra-assignment-karim" data-submission-course="algebra" data-submission-type="assignment">
+            <span class="submission-card-main">
+              <span class="submission-labels"><span class="tag tag-blue">Assignment</span><span class="tag tag-warn">Pending</span></span>
+              <strong class="submission-title">Practice set · Equations</strong>
+              <span class="submission-student">Karim Nabil · Algebra Basics</span>
+            </span>
+            <span class="submission-card-meta"><span>Submitted Dec 13, 2026</span><span class="submission-arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="submission-card" href="submission.html?id=english-quiz-nour" data-submission-course="english" data-submission-type="quiz">
+            <span class="submission-card-main">
+              <span class="submission-labels"><span class="tag">Quiz</span><span class="tag tag-warn">Pending</span></span>
+              <strong class="submission-title">Grammar quiz · Verb tenses</strong>
+              <span class="submission-student">Nour Hassan · English Grammar</span>
+            </span>
+            <span class="submission-card-meta"><span>Submitted Dec 14, 2026</span><span class="submission-arrow" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+        <p class="empty-submissions muted" id="emptySubmissions" hidden>No submissions match these filters.</p>
+      </main>
     </div>
   </div>
   <script src="js/script.js"></script>

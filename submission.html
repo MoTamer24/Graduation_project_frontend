@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student submission | LearnHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell teacher-app">
+    <aside class="sidebar" aria-label="Teacher navigation">
+      <a href="dashboard.html" class="sidebar-brand"><span class="brand-mark">L</span>LearnHub</a>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">⌂</span>Dashboard</a>
+        <a href="students.html" class="sidebar-link"><span class="sidebar-icon">♙</span>Students</a>
+        <a href="grading.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">✓</span>Grading</a>
+        <a href="space.html" class="sidebar-link"><span class="sidebar-icon">◉</span>My Space</a>
+        <a href="add-course.html" class="sidebar-link"><span class="sidebar-icon">＋</span>Add course</a>
+      </nav>
+      <a href="index.html" class="sidebar-logout"><span class="sidebar-icon">↪</span>Logout</a>
+    </aside>
+    <div class="app-page">
+      <header class="topbar">
+        <span class="topbar-title">Student submission</span>
+        <div class="topbar-actions"><button type="button" class="notification-button" aria-label="Notifications">♧</button><div class="topbar-user"><span class="user-avatar">SA</span><span class="user-details"><strong>Dr. Sara Ali</strong><small>Teacher</small></span></div></div>
+      </header>
+      <main class="container app-content">
+        <a class="back-link" href="grading.html">← All submissions</a>
+
+        <div id="submissionDetails" hidden>
+          <div class="submission-detail-heading">
+            <div>
+              <div class="submission-labels">
+                <span class="tag" id="submissionType"></span>
+                <span class="tag tag-warn" id="submissionStatus"></span>
+              </div>
+              <h1 id="submissionTitle">Student submission</h1>
+              <p class="muted" id="submissionStudent"></p>
+            </div>
+          </div>
+
+          <div class="submission-detail-layout">
+            <section class="card card-body submission-work" aria-labelledby="studentWorkHeading">
+              <h2 id="studentWorkHeading">Student work</h2>
+              <div id="quizWork" hidden>
+                <h3>Question</h3>
+                <p id="quizQuestion"></p>
+                <h3>Student answer</h3>
+                <div class="submission-answer" id="quizAnswer"></div>
+              </div>
+              <div id="assignmentWork" hidden>
+                <h3>Assignment instructions</h3>
+                <p id="assignmentInstructions"></p>
+                <h3>Submitted file</h3>
+                <p class="submission-file" id="assignmentFile"></p>
+                <h3>Submission preview</h3>
+                <div class="submission-answer" id="assignmentAnswer"></div>
+              </div>
+            </section>
+
+            <aside class="stack">
+              <section class="card card-body submission-information" aria-labelledby="submissionInfoHeading">
+                <h2 id="submissionInfoHeading">Submission details</h2>
+                <p><strong>Course</strong><span id="submissionCourse"></span></p>
+                <p><strong>Submitted</strong><span id="submissionDate"></span></p>
+                <p><strong>Student email</strong><span id="submissionEmail"></span></p>
+              </section>
+
+              <section class="card card-body" aria-labelledby="gradeSubmissionHeading">
+                <h2 id="gradeSubmissionHeading">Your grade</h2>
+                <label for="submissionScore">Score</label>
+                <div class="submission-score-field">
+                  <input id="submissionScore" type="number" min="0" step="1" aria-label="Score">
+                  <span id="submissionMaxScore"></span>
+                </div>
+                <label for="submissionFeedback">Feedback for student</label>
+                <textarea id="submissionFeedback" rows="4" placeholder="Write feedback for the student"></textarea>
+                <button class="btn" id="saveGrades" type="button">Save grade</button>
+              </section>
+            </aside>
+          </div>
+        </div>
+
+        <section class="card card-body submission-not-found" id="submissionNotFound" hidden>
+          <h1>Submission not found</h1>
+          <p class="muted">This submission may have been removed or the link is incorrect.</p>
+          <a class="btn" href="grading.html">Back to grading</a>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>

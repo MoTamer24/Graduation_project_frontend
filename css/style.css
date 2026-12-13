@@ -2070,3 +2070,246 @@ textarea {
     padding: 22px;
   }
 }
+
+.grading-heading {
+  gap: var(--space-3);
+}
+
+.grading-filters {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.grading-filters label {
+  display: grid;
+  min-width: 180px;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.grading-filters select {
+  min-height: 42px;
+  padding: 8px 36px 8px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.grading-filters select:focus-visible {
+  border-color: var(--primary);
+  outline: 3px solid rgba(47, 111, 237, 0.2);
+  outline-offset: 1px;
+}
+
+.submission-list {
+  display: grid;
+  gap: 12px;
+}
+
+.submission-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-primary);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.submission-card[hidden] {
+  display: none;
+}
+
+.submission-card:hover {
+  transform: translateY(-2px);
+  border-color: #C8D7F2;
+  box-shadow: var(--shadow-md);
+  color: var(--text-primary);
+}
+
+.submission-card:focus-visible {
+  outline: 3px solid rgba(47, 111, 237, 0.35);
+  outline-offset: 2px;
+}
+
+.submission-card-main {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.submission-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.submission-title {
+  font-size: 1rem;
+}
+
+.submission-student,
+.submission-card-meta {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.submission-card-meta {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.submission-arrow {
+  color: var(--primary);
+  font-size: 1.25rem;
+}
+
+.tag-blue {
+  background: #EAF1FF;
+  color: #245BCB;
+}
+
+.empty-submissions {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+}
+
+.back-link {
+  display: inline-flex;
+  margin-bottom: var(--space-3);
+  font-weight: 600;
+}
+
+.submission-detail-heading {
+  margin-bottom: var(--space-3);
+}
+
+.submission-detail-heading h1 {
+  margin-top: 10px;
+}
+
+.submission-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.submission-work h3 {
+  margin-top: var(--space-3);
+}
+
+.submission-work h3:first-of-type {
+  margin-top: var(--space-2);
+}
+
+.submission-answer {
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-hover);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.submission-file {
+  display: inline-flex;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: #EAF1FF;
+  color: #245BCB;
+  font-weight: 600;
+}
+
+.submission-information p {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.submission-information p:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.submission-information p span {
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.submission-score-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 var(--space-2);
+  color: var(--text-muted);
+}
+
+#submissionScore {
+  width: 100px;
+  margin: 0;
+}
+
+#submissionFeedback {
+  width: 100%;
+  margin: 8px 0 0;
+  resize: vertical;
+}
+
+#saveGrades {
+  margin-top: var(--space-2);
+}
+
+.submission-not-found {
+  max-width: 620px;
+}
+
+@media (max-width: 800px) {
+  .grading-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .submission-detail-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .grading-filters {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .grading-filters label {
+    min-width: 0;
+  }
+
+  .submission-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .submission-card-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
