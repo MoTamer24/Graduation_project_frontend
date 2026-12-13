@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz | LearnHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="quiz-bar">
+    <strong>Quiz 1 · Intro to Physics</strong>
+    <span class="spacer"></span>
+    <span class="timer" id="timer">Time left 30:00</span>
+  </div>
+  <main class="container reading-width">
+    <form id="quizForm" action="grades.html">
+      <div class="card question">
+        <h3>Question 1 · Choose one (2 points)</h3>
+        <p>What is the unit of force?</p>
+        <label class="check"><input type="radio" name="q1" value="joule"> Joule</label>
+        <label class="check"><input type="radio" name="q1" value="newton"> Newton</label>
+        <label class="check"><input type="radio" name="q1" value="watt"> Watt</label>
+      </div>
+
+      <div class="card question">
+        <h3>Question 2 · Written (5 points)</h3>
+        <p>Explain Newton's second law.</p>
+        <textarea name="q2" rows="5" aria-label="Your answer"></textarea>
+      </div>
+
+      <p class="muted attempt-note">You have one attempt only.</p>
+      <button type="submit" class="btn">Submit quiz</button>
+    </form>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

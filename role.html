@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose role | LearnHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth container-fluid p-0">
+    <div class="auth-form d-flex flex-column justify-content-center">
+      <p class="logo mb-2">LearnHub</p>
+      <p class="muted mb-2">Step 2 of 3</p>
+      <h1>I am a...</h1>
+      <form id="roleForm" class="w-100">
+        <label class="option d-block">
+          <input class="form-check-input me-2" type="radio" name="role" value="student" required> Student
+          <span>Browse courses, take quizzes, submit tasks</span>
+        </label>
+        <label class="option d-block">
+          <input class="form-check-input me-2" type="radio" name="role" value="teacher"> Teacher
+          <span>Create courses and grade students</span>
+        </label>
+        <button type="submit" class="btn btn-primary">Continue</button>
+      </form>
+    </div>
+    <div class="auth-image">
+      <img src="images/auth.jpg" alt="Students learning">
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Space | LearnHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">LearnHub</a>
+    <a href="index.html">Home</a>
+    <a href="teachers.html" class="active">Teachers</a>
+    <a href="course.html">My courses</a>
+    <a href="grades.html">My grades</a>
+    <span class="spacer"></span>
+    <span class="tag">Student</span>
+  </nav>
+
+  <img class="banner" src="images/banner.jpg" alt="Space banner">
+  <main class="container space-main">
+    <div class="space-header">
+      <img class="avatar" src="images/teacher-1.jpg" alt="Dr. Sara Ali">
+      <div class="info">
+        <h1>Dr. Sara Ali</h1>
+        <p class="muted">University professor · Physics · University level</p>
+      </div>
+      <div class="card rating-box">
+        <strong>4.7 / 5</strong>
+        <span class="muted">128 reviews</span>
+      </div>
+    </div>
+    <p class="space-bio">I teach physics from the basics to advanced topics, with clear examples and weekly practice.</p>
+
+    <div class="tabs">
+      <a href="#courses" class="active">Courses</a>
+      <a href="#reviews">Reviews</a>
+    </div>
+
+    <h2 id="courses" class="section-heading">Courses</h2>
+    <div class="grid">
+      <div class="card">
+        <img class="cover" src="images/course-1.jpg" alt="Intro to Physics">
+        <div class="card-body">
+          <p><span class="tag">Ongoing</span> <span class="rating">★ 4.8</span></p>
+          <h3>Intro to Physics</h3>
+          <a href="course.html" class="btn btn-outline">View course</a>
+        </div>
+      </div>
+      <div class="card">
+        <img class="cover" src="images/course-2.jpg" alt="Mechanics 2">
+        <div class="card-body">
+          <p><span class="tag">Ongoing</span> <span class="rating">★ 4.6</span></p>
+          <h3>Mechanics 2</h3>
+          <a href="course.html" class="btn btn-outline">View course</a>
+        </div>
+      </div>
+      <div class="card">
+        <img class="cover" src="images/course-3.jpg" alt="Optics (2025)">
+        <div class="card-body">
+          <p><span class="tag">Completed</span> <span class="rating">★ 4.7</span></p>
+          <h3>Optics (2025)</h3>
+          <a href="course.html" class="btn btn-outline">View course</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="reviews" class="section-heading">Reviews</h2>
+    <div class="card review">
+      <p class="rating">★ 5 / 5</p>
+      <p>Clear explanations and the quizzes helped me a lot.</p>
+      <p class="muted">Ahmed K. · Intro to Physics</p>
+    </div>
+    <div class="card review">
+      <p class="rating">★ 4 / 5</p>
+      <p>Great course, I would like more practice tasks.</p>
+      <p class="muted">Mona S. · Mechanics 2</p>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

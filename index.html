@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | LearnHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">LearnHub</a>
+    <a href="index.html" class="active">Home</a>
+    <a href="teachers.html">Teachers</a>
+    <a href="course.html">My courses</a>
+    <a href="grades.html">My grades</a>
+    <span class="spacer"></span>
+    <span class="tag">Student</span>
+  </nav>
+
+  <main class="container">
+    <section class="welcome-banner" aria-labelledby="welcome-heading">
+      <div class="welcome-copy">
+        <span class="tag">Your learning dashboard</span>
+        <h1 id="welcome-heading">Hello, welcome back!</h1>
+        <p>Keep learning, stay curious, and continue where you left off.</p>
+      </div>
+      <a href="course.html" class="btn">Continue learning</a>
+    </section>
+
+    <section aria-labelledby="courses-heading">
+      <h2 id="courses-heading" class="section-heading">Find your next course</h2>
+      <p class="muted">Pick a course that is running now, or browse by teacher.</p>
+    </section>
+    <div class="tabs">
+      <a href="index.html" class="active">Ongoing courses</a>
+      <a href="teachers.html">Teachers</a>
+    </div>
+    <input type="text" class="search" placeholder="Search by title" aria-label="Search courses">
+    <div class="grid">
+      <div class="card">
+        <img class="cover" src="images/course-1.jpg" alt="Intro to Physics">
+        <div class="card-body">
+          <p><span class="tag">Physics</span> <span class="tag tag-gray">Ongoing</span></p>
+          <h3>Intro to Physics</h3>
+          <p class="muted">Dr. Sara Ali</p>
+          <a href="course.html" class="btn btn-outline">View course</a>
+        </div>
+      </div>
+      <div class="card">
+        <img class="cover" src="images/course-2.jpg" alt="Algebra Basics">
+        <div class="card-body">
+          <p><span class="tag">Math</span> <span class="tag tag-gray">Ongoing</span></p>
+          <h3>Algebra Basics</h3>
+          <p class="muted">Mr. Omar Hassan</p>
+          <a href="course.html" class="btn btn-outline">View course</a>
+        </div>
+      </div>
+      <div class="card">
+        <img class="cover" src="images/course-3.jpg" alt="English Grammar">
+        <div class="card-body">
+          <p><span class="tag">English</span> <span class="tag tag-gray">Ongoing</span></p>
+          <h3>English Grammar</h3>
+          <p class="muted">Ms. Nour Adel</p>
+          <a href="course.html" class="btn btn-outline">View course</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

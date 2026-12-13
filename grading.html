@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grading | LearnHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="space.html" class="logo">LearnHub</a>
+    <a href="space.html">My Space</a>
+    <a href="grading.html" class="active">Grading</a>
+    <span class="spacer"></span>
+    <span class="tag">Teacher</span>
+  </nav>
+
+  <main class="container">
+    <h1>Intro to Physics · Grading</h1>
+
+    <div class="two-cols grading-layout">
+      <div class="card card-body">
+        <h2>Students</h2>
+        <div class="student">Ahmed K. <span class="tag tag-gray">Pending</span></div>
+        <div class="student">Mona S. <span class="tag">Graded</span></div>
+        <div class="student">Youssef T. <span class="tag tag-warn">Late task</span></div>
+      </div>
+
+      <div class="stack">
+        <div class="card card-body">
+          <h2>Ahmed K. · Quiz 1, Question 2 (written)</h2>
+          <p class="muted">Answer: Force equals mass times acceleration...</p>
+          <div class="grade-row">
+            <input type="text" class="score-input" placeholder="/ 5" aria-label="Points">
+            <input type="text" placeholder="Note for student" aria-label="Note">
+          </div>
+        </div>
+
+        <div class="card card-body">
+          <h2>Task 1 · report.pdf</h2>
+          <div class="grade-row">
+            <input type="text" class="score-input" placeholder="/ 20" aria-label="Score">
+            <input type="text" placeholder="Note for student" aria-label="Note">
+          </div>
+        </div>
+
+        <button class="btn" id="saveGrades">Save grades</button>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
