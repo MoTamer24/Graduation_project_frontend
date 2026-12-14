@@ -35,27 +35,27 @@
         <p><strong>Weekly session</strong><span id="studentWeeklySession"></span></p>
         <p><strong>Course dates</strong><span id="studentCourseDateRange"></span></p>
       </section>
-      <div class="two-cols course-content-layout">
-        <div class="stack">
-          <img class="card" src="images/video-preview.jpg" alt="Course lesson preview" id="studentCoursePreview">
-          <div class="card card-body">
-            <h2>Materials</h2>
-            <div class="course-item-list" id="studentMaterialList"></div>
-          </div>
-          <div class="card card-body">
-            <h2>Lectures</h2>
-            <div class="course-item-list" id="studentLectureList"></div>
+      <section class="course-lectures" aria-labelledby="studentLecturesHeading">
+        <div class="dashboard-section-heading">
+          <div>
+            <h2 id="studentLecturesHeading">Lectures</h2>
+            <p class="muted">Each lecture has its main video, PDF notes, and quiz.</p>
           </div>
         </div>
+        <div class="lecture-list" id="studentLectureList"></div>
+      </section>
 
-        <div class="stack course-actions">
-          <div class="card card-body">
-            <h2>Quizzes and assignments</h2>
-            <p class="muted">Course work and due dates from your teacher.</p>
-            <div class="course-item-list" id="studentAssessmentList"></div>
-          </div>
-        </div>
-      </div>
+      <section class="card card-body section-gap" aria-labelledby="studentAssignmentsHeading">
+        <h2 id="studentAssignmentsHeading">Assignments</h2>
+        <p class="muted">Assignments are submitted separately from lectures.</p>
+        <div class="course-item-list" id="studentAssignmentList"></div>
+      </section>
+
+      <section class="card card-body section-gap" id="studentUnlinkedQuizCard" aria-labelledby="studentOtherQuizzesHeading" hidden>
+        <h2 id="studentOtherQuizzesHeading">Other quizzes</h2>
+        <p class="muted">Quizzes from your teacher that are not attached to a lecture.</p>
+        <div class="course-item-list" id="studentUnlinkedQuizList"></div>
+      </section>
     </div>
     <section class="card card-body course-not-found" id="studentCourseNotFound" hidden>
       <h1>Course not found</h1>

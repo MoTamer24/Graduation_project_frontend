@@ -61,7 +61,7 @@
 
             <section class="card card-body">
               <h2>Quizzes and assignments</h2>
-              <p class="muted">Add course work with instructions, a due date, and points.</p>
+              <p class="muted">Create quizzes and assignments here, then attach a quiz to a lecture below.</p>
               <form class="course-editor-form" id="courseAssessmentForm">
                 <label for="assessmentType">Type
                   <select id="assessmentType" required>
@@ -91,29 +91,8 @@
 
           <div class="stack">
             <section class="card card-body">
-              <h2>Course materials</h2>
-              <p class="muted">Add a public link to a PDF or video for students.</p>
-              <form class="course-editor-form" id="courseMaterialForm">
-                <label for="materialTitle">Material title
-                  <input id="materialTitle" type="text" required>
-                </label>
-                <label for="materialType">Material type
-                  <select id="materialType" required>
-                    <option value="pdf">PDF</option>
-                    <option value="video">Video</option>
-                  </select>
-                </label>
-                <label for="materialUrl">Material link
-                  <input id="materialUrl" type="url" placeholder="https://..." required>
-                </label>
-                <button class="btn" type="submit">Add material</button>
-              </form>
-              <div class="course-item-list" id="teacherMaterialList"></div>
-            </section>
-
-            <section class="card card-body">
               <h2>Lectures</h2>
-              <p class="muted">Add a lecture time and notes for the class.</p>
+              <p class="muted">Add a lecture with its main video, PDF notes, and quiz. Quizzes are created in the quizzes and assignments section.</p>
               <form class="course-editor-form" id="courseLectureForm">
                 <label for="lectureTitle">Lecture title
                   <input id="lectureTitle" type="text" required>
@@ -124,8 +103,16 @@
                 <label for="lectureDescription">Description
                   <textarea id="lectureDescription" rows="3" required></textarea>
                 </label>
-                <label for="lectureLink">Optional meeting or recording link
-                  <input id="lectureLink" type="url" placeholder="https://...">
+                <label for="lectureVideoUrl">Main video link
+                  <input id="lectureVideoUrl" type="url" placeholder="https://...">
+                </label>
+                <label for="lecturePdfUrl">PDF link
+                  <input id="lecturePdfUrl" type="url" placeholder="https://...">
+                </label>
+                <label for="lectureQuiz">Lecture quiz
+                  <select id="lectureQuiz">
+                    <option value="">No quiz</option>
+                  </select>
                 </label>
                 <button class="btn" type="submit">Add lecture</button>
               </form>

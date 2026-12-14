@@ -383,7 +383,8 @@ const defaultCourseContent = {
     endDate: "2027-01-31",
     assessments: [
       { id: "physics-lab-report", type: "assignment", title: "Lab report · Motion and forces", description: "Describe the experiment and attach your report as one file.", dueDate: "2026-11-30", points: 20, submitted: true, late: true, fileName: "report.pdf" },
-      { id: "physics-quiz1", type: "quiz", title: "Quiz 1 · Newton's laws", description: "Answer questions about force, mass, and acceleration.", dueDate: "2026-12-18", points: 7 }
+      { id: "physics-quiz1", type: "quiz", title: "Quiz 1 · Newton's laws", description: "Answer questions about force, mass, and acceleration.", dueDate: "2026-12-18", points: 7 },
+      { id: "physics-quiz2", type: "quiz", title: "Quiz 2 · Forces in motion", description: "Check your understanding of balanced and unbalanced forces.", dueDate: "2027-01-10", points: 5 }
     ],
     materials: [
       { id: "physics-motion-video", type: "video", title: "1. Motion basics", url: "https://www.khanacademy.org/science/physics/one-dimensional-motion" },
@@ -391,8 +392,24 @@ const defaultCourseContent = {
       { id: "physics-forces-video", type: "video", title: "3. Forces", url: "https://www.khanacademy.org/science/physics/forces-newtons-laws" }
     ],
     lectures: [
-      { id: "physics-lecture-motion", title: "Lecture 1 · Motion basics", dateTime: "2026-12-16T18:00", description: "Introduction to position, distance, and speed.", link: "" },
-      { id: "physics-lecture-forces", title: "Lecture 2 · Forces", dateTime: "2026-12-20T18:00", description: "How balanced and unbalanced forces affect movement.", link: "" }
+      {
+        id: "physics-lecture-motion",
+        title: "Lecture 1 · Motion basics",
+        dateTime: "2026-12-16T18:00",
+        description: "Introduction to position, distance, and speed.",
+        mainVideoUrl: "https://www.khanacademy.org/science/physics/one-dimensional-motion",
+        pdfUrl: "https://openstax.org/books/college-physics-2e/pages/2-introduction",
+        quizId: "physics-quiz1"
+      },
+      {
+        id: "physics-lecture-forces",
+        title: "Lecture 2 · Forces",
+        dateTime: "2026-12-20T18:00",
+        description: "How balanced and unbalanced forces affect movement.",
+        mainVideoUrl: "https://www.khanacademy.org/science/physics/forces-newtons-laws",
+        pdfUrl: "https://openstax.org/books/college-physics-2e/pages/5-newtons-laws-of-motion",
+        quizId: "physics-quiz2"
+      }
     ]
   },
   algebra: {
@@ -412,7 +429,15 @@ const defaultCourseContent = {
       { id: "algebra-notes", type: "pdf", title: "Algebra course notes", url: "https://openstax.org/books/college-algebra-2e/pages/1-introduction" }
     ],
     lectures: [
-      { id: "algebra-lecture-linear", title: "Lecture 1 · Linear equations", dateTime: "2026-12-16T17:00", description: "Solving equations using inverse operations.", link: "" }
+      {
+        id: "algebra-lecture-linear",
+        title: "Lecture 1 · Linear equations",
+        dateTime: "2026-12-16T17:00",
+        description: "Solving equations using inverse operations.",
+        mainVideoUrl: "https://www.khanacademy.org/math/algebra",
+        pdfUrl: "https://openstax.org/books/college-algebra-2e/pages/1-introduction",
+        quizId: "algebra-quiz1"
+      }
     ]
   },
   english: {
@@ -431,7 +456,15 @@ const defaultCourseContent = {
       { id: "english-grammar-video", type: "video", title: "Grammar review video", url: "https://www.khanacademy.org/humanities/grammar" }
     ],
     lectures: [
-      { id: "english-lecture-tenses", title: "Lecture 1 · Verb tenses", dateTime: "2026-12-17T19:00", description: "Review present, past, and future verb forms.", link: "" }
+      {
+        id: "english-lecture-tenses",
+        title: "Lecture 1 · Verb tenses",
+        dateTime: "2026-12-17T19:00",
+        description: "Review present, past, and future verb forms.",
+        mainVideoUrl: "https://www.khanacademy.org/humanities/grammar",
+        pdfUrl: "https://openstax.org/books/writing-guide/pages/1-unit-introduction",
+        quizId: "english-quiz1"
+      }
     ]
   }
 };
@@ -478,6 +511,30 @@ function loadCourseContent() {
         materials: savedCourse.materials || content[subjectKey].materials,
         lectures: savedCourse.lectures || content[subjectKey].lectures
       };
+
+      const defaultLectures = defaultCourseContent[subjectKey].lectures;
+      content[subjectKey].lectures = content[subjectKey].lectures.map(function (lecture) {
+        if (!lecture || typeof lecture !== "object" || Array.isArray(lecture)) {
+          throw new Error("Saved course content has an invalid lecture.");
+        }
+
+        const defaultLecture = defaultLectures.find(function (entry) {
+          return entry.id === lecture.id;
+        }) || {};
+        const hasOwn = function (key) {
+          return Object.prototype.hasOwnProperty.call(lecture, key);
+        };
+
+        return {
+          ...defaultLecture,
+          ...lecture,
+          mainVideoUrl: hasOwn("mainVideoUrl")
+            ? lecture.mainVideoUrl
+            : (lecture.link || defaultLecture.mainVideoUrl || ""),
+          pdfUrl: hasOwn("pdfUrl") ? lecture.pdfUrl : (defaultLecture.pdfUrl || ""),
+          quizId: hasOwn("quizId") ? lecture.quizId : (defaultLecture.quizId || "")
+        };
+      });
     });
 
     return content;
@@ -697,6 +754,61 @@ function createCourseElement(tagName, className, text) {
   return element;
 }
 
+function createLectureResourceLink(label, url, missingLabel) {
+  if (!isSafeCourseUrl(url)) {
+    return createCourseElement("span", "lecture-resource is-missing", missingLabel);
+  }
+
+  const link = createCourseElement("a", "lecture-resource", label);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function findLectureQuiz(course, lecture) {
+  if (!lecture.quizId) {
+    return null;
+  }
+
+  return course.assessments.find(function (assessment) {
+    return assessment.type === "quiz" && assessment.id === lecture.quizId;
+  }) || null;
+}
+
+function createLectureQuizLink(courseKey, quiz) {
+  if (!quiz) {
+    return createCourseElement("span", "lecture-resource is-missing", "No quiz");
+  }
+
+  const params = new URLSearchParams({
+    subject: courseKey,
+    assessment: quiz.id
+  });
+  const link = createCourseElement("a", "lecture-resource is-quiz", "Quiz · " + quiz.title);
+  link.href = "quiz.html?" + params.toString();
+  return link;
+}
+
+function createStudentAssessmentItem(courseKey, assessment) {
+  const item = createCourseElement("article", "course-content-item");
+  const type = assessment.type === "assignment" ? "Assignment" : "Quiz";
+  item.append(createCourseElement("span", assessment.type === "assignment" ? "tag tag-blue" : "tag", type));
+  item.append(createCourseElement("h3", "", assessment.title));
+  item.append(createCourseElement("p", "", assessment.description));
+  item.append(createCourseElement("p", "muted", "Due " + formatCourseDate(assessment.dueDate) + " · " + assessment.points + " points"));
+
+  const params = new URLSearchParams({
+    subject: courseKey,
+    assessment: assessment.id
+  });
+  const route = assessment.type === "assignment" ? "task.html" : "quiz.html";
+  const link = createCourseElement("a", "resource-link", assessment.type === "assignment" ? "Open assignment" : "Open quiz");
+  link.href = route + "?" + params.toString();
+  item.append(link);
+  return item;
+}
+
 function renderStudentTodo(content) {
   const list = document.getElementById("todoList");
   if (!list) {
@@ -767,28 +879,6 @@ function renderStudentCourse(courseKey, course) {
   document.getElementById("studentWeeklySession").textContent = course.weeklySession;
   document.getElementById("studentCourseDateRange").textContent =
     formatCourseDate(course.startDate) + " – " + formatCourseDate(course.endDate);
-  document.getElementById("studentCoursePreview").alt = course.courseName + " lesson preview";
-
-  const materialList = document.getElementById("studentMaterialList");
-  materialList.replaceChildren();
-  if (course.materials.length === 0) {
-    materialList.append(createCourseElement("p", "muted", "No materials have been added yet."));
-  }
-  course.materials.forEach(function (material) {
-    const row = createCourseElement("div", "course-resource-row");
-    row.append(createCourseElement("span", "tag", material.type.toUpperCase()));
-    row.append(createCourseElement("strong", "", material.title));
-    if (isSafeCourseUrl(material.url)) {
-      const link = createCourseElement("a", "resource-link", "Open material");
-      link.href = material.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      row.append(link);
-    } else {
-      row.append(createCourseElement("span", "muted", "Link unavailable"));
-    }
-    materialList.append(row);
-  });
 
   const lectureList = document.getElementById("studentLectureList");
   lectureList.replaceChildren();
@@ -796,43 +886,56 @@ function renderStudentCourse(courseKey, course) {
     lectureList.append(createCourseElement("p", "muted", "No lectures have been added yet."));
   }
   course.lectures.forEach(function (lecture) {
-    const item = createCourseElement("article", "course-content-item");
-    item.append(createCourseElement("h3", "", lecture.title));
-    item.append(createCourseElement("p", "muted", formatCourseDate(lecture.dateTime)));
-    item.append(createCourseElement("p", "", lecture.description));
-    if (isSafeCourseUrl(lecture.link)) {
-      const link = createCourseElement("a", "resource-link", "Open lecture link");
-      link.href = lecture.link;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      item.append(link);
+    const card = createCourseElement("article", "lecture-card");
+    const head = createCourseElement("div", "lecture-card-head");
+    head.append(createCourseElement("h3", "", lecture.title));
+    head.append(createCourseElement("span", "lecture-date", formatCourseDate(lecture.dateTime)));
+    card.append(head);
+
+    if (lecture.description) {
+      card.append(createCourseElement("p", "lecture-description", lecture.description));
     }
-    lectureList.append(item);
+
+    const resources = createCourseElement("div", "lecture-resources");
+    resources.append(createLectureResourceLink(
+      "▶ Main video",
+      lecture.mainVideoUrl || lecture.link,
+      "No main video"
+    ));
+    resources.append(createLectureResourceLink("PDF notes", lecture.pdfUrl, "No PDF"));
+    resources.append(createLectureQuizLink(courseKey, findLectureQuiz(course, lecture)));
+    card.append(resources);
+    lectureList.append(card);
   });
 
-  const assessmentList = document.getElementById("studentAssessmentList");
-  assessmentList.replaceChildren();
-  if (course.assessments.length === 0) {
-    assessmentList.append(createCourseElement("p", "muted", "No quizzes or assignments have been added yet."));
+  const assignmentList = document.getElementById("studentAssignmentList");
+  assignmentList.replaceChildren();
+  const assignments = course.assessments.filter(function (assessment) {
+    return assessment.type === "assignment";
+  });
+  if (assignments.length === 0) {
+    assignmentList.append(createCourseElement("p", "muted", "No assignments have been added yet."));
   }
-  course.assessments.forEach(function (assessment) {
-    const item = createCourseElement("article", "course-content-item");
-    const type = assessment.type === "assignment" ? "Assignment" : "Quiz";
-    item.append(createCourseElement("span", assessment.type === "assignment" ? "tag tag-blue" : "tag", type));
-    item.append(createCourseElement("h3", "", assessment.title));
-    item.append(createCourseElement("p", "", assessment.description));
-    item.append(createCourseElement("p", "muted", "Due " + formatCourseDate(assessment.dueDate) + " · " + assessment.points + " points"));
-
-    const params = new URLSearchParams({
-      subject: courseKey,
-      assessment: assessment.id
-    });
-    const route = assessment.type === "assignment" ? "task.html" : "quiz.html";
-    const link = createCourseElement("a", "resource-link", assessment.type === "assignment" ? "Open assignment" : "Open quiz");
-    link.href = route + "?" + params.toString();
-    item.append(link);
-    assessmentList.append(item);
+  assignments.forEach(function (assignment) {
+    assignmentList.append(createStudentAssessmentItem(courseKey, assignment));
   });
+
+  const linkedQuizIds = new Set(course.lectures.map(function (lecture) {
+    return lecture.quizId;
+  }).filter(Boolean));
+  const unlinkedQuizzes = course.assessments.filter(function (assessment) {
+    return assessment.type === "quiz" && !linkedQuizIds.has(assessment.id);
+  });
+  const unlinkedQuizCard = document.getElementById("studentUnlinkedQuizCard");
+  const unlinkedQuizList = document.getElementById("studentUnlinkedQuizList");
+
+  if (unlinkedQuizCard && unlinkedQuizList) {
+    unlinkedQuizCard.hidden = unlinkedQuizzes.length === 0;
+    unlinkedQuizList.replaceChildren();
+    unlinkedQuizzes.forEach(function (quiz) {
+      unlinkedQuizList.append(createStudentAssessmentItem(courseKey, quiz));
+    });
+  }
 }
 
 const todoList = document.getElementById("todoList");
@@ -928,39 +1031,15 @@ if (courseDetailsForm) {
             course.assessments = course.assessments.filter(function (entry) {
               return entry.id !== assessment.id;
             });
-          });
-        });
-        item.append(remove);
-        assessmentList.append(item);
-      });
-
-      const materialList = document.getElementById("teacherMaterialList");
-      materialList.replaceChildren();
-      if (course.materials.length === 0) {
-        materialList.append(createCourseElement("p", "muted", "No materials have been added."));
-      }
-      course.materials.forEach(function (material) {
-        const item = createCourseElement("article", "teacher-course-content-item");
-        item.append(createCourseElement("span", "tag", material.type.toUpperCase()));
-        item.append(createCourseElement("h3", "", material.title));
-        if (isSafeCourseUrl(material.url)) {
-          const link = createCourseElement("a", "resource-link", "Open material");
-          link.href = material.url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          item.append(link);
-        }
-        const remove = createCourseElement("button", "btn btn-outline btn-small", "Remove");
-        remove.type = "button";
-        remove.addEventListener("click", function () {
-          updateCourseContent(function (course) {
-            course.materials = course.materials.filter(function (entry) {
-              return entry.id !== material.id;
+            course.lectures.forEach(function (lecture) {
+              if (lecture.quizId === assessment.id) {
+                lecture.quizId = "";
+              }
             });
           });
         });
         item.append(remove);
-        materialList.append(item);
+        assessmentList.append(item);
       });
 
       const lectureList = document.getElementById("teacherLectureList");
@@ -969,18 +1048,30 @@ if (courseDetailsForm) {
         lectureList.append(createCourseElement("p", "muted", "No lectures have been added."));
       }
       course.lectures.forEach(function (lecture) {
-        const item = createCourseElement("article", "teacher-course-content-item");
-        item.append(createCourseElement("h3", "", lecture.title));
-        item.append(createCourseElement("p", "muted", formatCourseDate(lecture.dateTime)));
-        item.append(createCourseElement("p", "", lecture.description));
-        if (isSafeCourseUrl(lecture.link)) {
-          const link = createCourseElement("a", "resource-link", "Open lecture link");
-          link.href = lecture.link;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          item.append(link);
+        const item = createCourseElement("article", "lecture-card lecture-card-teacher");
+        const head = createCourseElement("div", "lecture-card-head");
+        head.append(createCourseElement("h3", "", lecture.title));
+        head.append(createCourseElement("span", "lecture-date", formatCourseDate(lecture.dateTime)));
+        item.append(head);
+
+        if (lecture.description) {
+          item.append(createCourseElement("p", "lecture-description", lecture.description));
         }
-        const remove = createCourseElement("button", "btn btn-outline btn-small", "Remove");
+
+        const resources = createCourseElement("div", "lecture-resources");
+        resources.append(createLectureResourceLink(
+          "▶ Main video",
+          lecture.mainVideoUrl || lecture.link,
+          "No main video"
+        ));
+        resources.append(createLectureResourceLink("PDF notes", lecture.pdfUrl, "No PDF"));
+        const quiz = findLectureQuiz(course, lecture);
+        resources.append(quiz
+          ? createCourseElement("span", "lecture-resource is-quiz", "Quiz · " + quiz.title)
+          : createCourseElement("span", "lecture-resource is-missing", "No quiz"));
+        item.append(resources);
+
+        const remove = createCourseElement("button", "btn btn-outline btn-small", "Remove lecture");
         remove.type = "button";
         remove.addEventListener("click", function () {
           updateCourseContent(function (course) {
@@ -992,6 +1083,31 @@ if (courseDetailsForm) {
         item.append(remove);
         lectureList.append(item);
       });
+
+      const lectureQuizSelect = document.getElementById("lectureQuiz");
+      if (lectureQuizSelect) {
+        const selectedQuizId = lectureQuizSelect.value;
+        lectureQuizSelect.replaceChildren();
+
+        const noQuiz = createCourseElement("option", "", "No quiz");
+        noQuiz.value = "";
+        lectureQuizSelect.append(noQuiz);
+
+        course.assessments.filter(function (assessment) {
+          return assessment.type === "quiz";
+        }).forEach(function (quiz) {
+          const option = createCourseElement("option", "", quiz.title);
+          option.value = quiz.id;
+          lectureQuizSelect.append(option);
+        });
+
+        const stillExists = Array.from(lectureQuizSelect.options).some(function (option) {
+          return option.value === selectedQuizId;
+        });
+        if (stillExists) {
+          lectureQuizSelect.value = selectedQuizId;
+        }
+      }
     }
 
     renderTeacherCourse();
@@ -1044,43 +1160,30 @@ if (courseDetailsForm) {
         }
       });
 
-      document.getElementById("courseMaterialForm").addEventListener("submit", function (event) {
-        event.preventDefault();
-        const url = document.getElementById("materialUrl").value.trim();
-        if (!isSafeCourseUrl(url)) {
-          showManagerMessage("Use a public link that begins with http:// or https://.");
-          return;
-        }
-        const material = {
-          id: createCourseItemId(courseKey + "-material"),
-          title: document.getElementById("materialTitle").value.trim(),
-          type: document.getElementById("materialType").value,
-          url: url
-        };
-        if (!material.title) {
-          showManagerMessage("Add a title for this material.");
-          return;
-        }
-        if (updateCourseContent(function (course) {
-          course.materials.push(material);
-        })) {
-          this.reset();
-        }
-      });
-
       document.getElementById("courseLectureForm").addEventListener("submit", function (event) {
         event.preventDefault();
-        const link = document.getElementById("lectureLink").value.trim();
-        if (link && !isSafeCourseUrl(link)) {
-          showManagerMessage("Use a public meeting or recording link that begins with http:// or https://.");
+        const mainVideoUrl = document.getElementById("lectureVideoUrl").value.trim();
+        const pdfUrl = document.getElementById("lecturePdfUrl").value.trim();
+        const quizSelect = document.getElementById("lectureQuiz");
+        const quizId = quizSelect ? quizSelect.value : "";
+
+        if (mainVideoUrl && !isSafeCourseUrl(mainVideoUrl)) {
+          showManagerMessage("Use a video link that begins with http:// or https://.");
           return;
         }
+        if (pdfUrl && !isSafeCourseUrl(pdfUrl)) {
+          showManagerMessage("Use a PDF link that begins with http:// or https://.");
+          return;
+        }
+
         const lecture = {
           id: createCourseItemId(courseKey + "-lecture"),
           title: document.getElementById("lectureTitle").value.trim(),
           dateTime: document.getElementById("lectureDate").value,
           description: document.getElementById("lectureDescription").value.trim(),
-          link: link
+          mainVideoUrl: mainVideoUrl,
+          pdfUrl: pdfUrl,
+          quizId: quizId
         };
         if (!lecture.title || !lecture.description) {
           showManagerMessage("Add a title and description for the lecture.");
