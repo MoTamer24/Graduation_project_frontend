@@ -31,9 +31,21 @@
       <a href="home.html">Ongoing courses</a>
       <a href="teachers.html" class="active">Teachers</a>
     </div>
-    <input type="text" class="search" placeholder="Search teachers" aria-label="Search teachers">
-    <div class="teacher-grid">
-      <div class="card teacher-row">
+    <div class="search-filters">
+      <label for="teacherSearch">Search teachers
+        <input id="teacherSearch" type="text" class="search" placeholder="Search by name or subject">
+      </label>
+      <label for="teacherSubjectFilter">Subject
+        <select id="teacherSubjectFilter">
+          <option value="all">All subjects</option>
+          <option value="physics">Physics</option>
+          <option value="math">Math</option>
+          <option value="english">English</option>
+        </select>
+      </label>
+    </div>
+    <div class="teacher-grid" id="teacherResults">
+      <div class="card teacher-row" data-subject="physics" data-search="Dr. Sara Ali Physics University professor">
         <img class="avatar" src="images/teacher-1.jpg" alt="Dr. Sara Ali">
         <div class="info">
           <h3>Dr. Sara Ali</h3>
@@ -42,7 +54,7 @@
         <span class="rating teacher-rating">★ 4.7 / 5</span>
         <a href="space.html" class="btn btn-outline">View Space</a>
       </div>
-      <div class="card teacher-row">
+      <div class="card teacher-row" data-subject="math" data-search="Mr. Omar Hassan Math Secondary school teacher">
         <img class="avatar" src="images/teacher-2.jpg" alt="Mr. Omar Hassan">
         <div class="info">
           <h3>Mr. Omar Hassan</h3>
@@ -51,7 +63,7 @@
         <span class="rating teacher-rating">★ 4.5 / 5</span>
         <a href="space.html" class="btn btn-outline">View Space</a>
       </div>
-      <div class="card teacher-row">
+      <div class="card teacher-row" data-subject="english" data-search="Ms. Nour Adel English Preparatory school teacher">
         <img class="avatar" src="images/teacher-3.jpg" alt="Ms. Nour Adel">
         <div class="info">
           <h3>Ms. Nour Adel</h3>
@@ -61,6 +73,7 @@
         <a href="space.html" class="btn btn-outline">View Space</a>
       </div>
     </div>
+    <p class="empty-state muted" id="teacherSearchEmpty" role="status" hidden>No teachers match these filters.</p>
   </main>
     </div>
   </div>

@@ -1095,3 +1095,63 @@ if (courseDetailsForm) {
     }
   }
 }
+
+// 15) Dashboard search: filter courses and teachers by text and subject
+function setupSearchFilters(config) {
+  const searchInput = document.getElementById(config.searchId);
+  const subjectSelect = document.getElementById(config.subjectId);
+  const results = document.getElementById(config.resultsId);
+  const emptyMessage = document.getElementById(config.emptyId);
+
+  if (!searchInput || !subjectSelect || !results) {
+    return;
+  }
+
+  const cards = Array.from(results.querySelectorAll(config.cardSelector));
+
+  function applyFilters() {
+    const queryTokens = searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const subject = subjectSelect.value;
+    let visibleCount = 0;
+
+    cards.forEach(function (card) {
+      const haystack = (
+        (card.dataset.search || card.textContent) + " " + (card.dataset.subject || "")
+      ).toLowerCase();
+      const matchesQuery = queryTokens.every(function (token) {
+        return haystack.includes(token);
+      });
+      const matchesSubject = subject === "all" || card.dataset.subject === subject;
+      const isVisible = matchesQuery && matchesSubject;
+
+      card.hidden = !isVisible;
+      if (isVisible) {
+        visibleCount += 1;
+      }
+    });
+
+    if (emptyMessage) {
+      emptyMessage.hidden = visibleCount > 0;
+    }
+  }
+
+  searchInput.addEventListener("input", applyFilters);
+  subjectSelect.addEventListener("change", applyFilters);
+  applyFilters();
+}
+
+setupSearchFilters({
+  searchId: "courseSearch",
+  subjectId: "courseSubjectFilter",
+  resultsId: "courseResults",
+  cardSelector: ".card",
+  emptyId: "courseSearchEmpty"
+});
+
+setupSearchFilters({
+  searchId: "teacherSearch",
+  subjectId: "teacherSubjectFilter",
+  resultsId: "teacherResults",
+  cardSelector: ".teacher-row",
+  emptyId: "teacherSearchEmpty"
+});

@@ -267,6 +267,78 @@ a {
   margin-top: var(--space-3);
 }
 
+.search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.search-filters label {
+  display: grid;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.search-filters label:first-child {
+  flex: 1 1 280px;
+  max-width: 360px;
+}
+
+.search-filters .search {
+  width: 100%;
+  max-width: none;
+  margin-top: 0;
+}
+
+.search-filters select {
+  min-width: 180px;
+  min-height: 42px;
+  padding: 8px 36px 8px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.search-filters select:focus-visible {
+  border-color: var(--primary);
+  outline: 3px solid rgba(47, 111, 237, 0.2);
+  outline-offset: 1px;
+}
+
+[data-search][hidden] {
+  display: none;
+}
+
+.empty-state {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .search-filters label,
+  .search-filters label:first-child {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .search-filters select {
+    width: 100%;
+  }
+}
+
 /* 4. Components */
 .card {
   background: var(--surface);

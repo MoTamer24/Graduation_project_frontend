@@ -71,9 +71,21 @@
           <a href="home.html" class="active">Ongoing courses</a>
           <a href="teachers.html">Teachers</a>
         </div>
-        <input type="text" class="search" placeholder="Search by title" aria-label="Search courses">
-        <div class="grid dashboard-course-grid">
-      <div class="card">
+        <div class="search-filters">
+          <label for="courseSearch">Search courses
+            <input id="courseSearch" type="text" class="search" placeholder="Search by title or teacher">
+          </label>
+          <label for="courseSubjectFilter">Subject
+            <select id="courseSubjectFilter">
+              <option value="all">All subjects</option>
+              <option value="physics">Physics</option>
+              <option value="math">Math</option>
+              <option value="english">English</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid dashboard-course-grid" id="courseResults">
+      <div class="card" data-subject="physics" data-search="Intro to Physics Dr. Sara Ali">
         <img class="cover" src="images/course-1.jpg" alt="Intro to Physics">
         <div class="card-body">
           <p><span class="tag">Physics</span> <span class="tag tag-gray">Ongoing</span></p>
@@ -86,7 +98,7 @@
           <a href="course.html?subject=physics" class="btn btn-outline">View course</a>
         </div>
       </div>
-      <div class="card">
+      <div class="card" data-subject="math" data-search="Algebra Basics Mr. Omar Hassan">
         <img class="cover" src="images/course-2.jpg" alt="Algebra Basics">
         <div class="card-body">
           <p><span class="tag">Math</span> <span class="tag tag-gray">Ongoing</span></p>
@@ -99,7 +111,7 @@
           <a href="course.html?subject=algebra" class="btn btn-outline">View course</a>
         </div>
       </div>
-      <div class="card">
+      <div class="card" data-subject="english" data-search="English Grammar Ms. Nour Adel">
         <img class="cover" src="images/course-3.jpg" alt="English Grammar">
         <div class="card-body">
           <p><span class="tag">English</span> <span class="tag tag-gray">Ongoing</span></p>
@@ -113,6 +125,7 @@
         </div>
       </div>
         </div>
+        <p class="empty-state muted" id="courseSearchEmpty" role="status" hidden>No courses match these filters.</p>
       </section>
 
       <aside class="panel-card upcoming-tasks" aria-labelledby="upcoming-heading">
