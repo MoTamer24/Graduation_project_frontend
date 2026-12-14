@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subject grades | LearnHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell student-app">
+    <aside class="sidebar" aria-label="Student navigation">
+      <a href="home.html" class="sidebar-brand"><span class="brand-mark">L</span>LearnHub</a>
+      <nav class="sidebar-nav">
+        <a href="home.html" class="sidebar-link"><span class="sidebar-icon">⌂</span>Dashboard</a>
+        <a href="mycourses.html" class="sidebar-link"><span class="sidebar-icon">▣</span>My Courses</a>
+        <a href="todo.html" class="sidebar-link"><span class="sidebar-icon">☷</span>To do</a>
+        <a href="grades.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">▤</span>Grades</a>
+        <a href="space.html" class="sidebar-link"><span class="sidebar-icon">◉</span>Profile</a>
+      </nav>
+      <a href="index.html" class="sidebar-logout"><span class="sidebar-icon">↪</span>Logout</a>
+    </aside>
+    <div class="app-page">
+      <header class="topbar">
+        <span class="topbar-title">Subject grades</span>
+        <div class="topbar-actions"><button type="button" class="notification-button" aria-label="Notifications">♧</button><div class="topbar-user"><span class="user-avatar">SA</span><span class="user-details"><strong>Sara Ali</strong><small>Student</small></span></div></div>
+      </header>
+      <main class="container app-content">
+        <a class="back-link" href="grades.html">← All subjects</a>
+        <div id="subjectGradeDetails" hidden>
+          <div class="teacher-section-heading subject-grade-detail-heading">
+            <div>
+              <span class="tag" id="subjectGradeLabel"></span>
+              <h1 id="subjectGradeTitle"></h1>
+              <p class="muted">All graded quizzes and assignments for this subject.</p>
+            </div>
+            <div class="subject-grade-overall">
+              <span class="muted">Overall grade</span>
+              <strong id="subjectGradeValue"></strong>
+            </div>
+          </div>
+          <div class="subject-results" id="subjectResults"></div>
+        </div>
+        <section class="card card-body subject-grades-not-found" id="subjectGradesNotFound" hidden>
+          <h1>Subject not found</h1>
+          <p class="muted">Choose a subject from your grades page.</p>
+          <a class="btn" href="grades.html">Back to grades</a>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>

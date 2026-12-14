@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage course | LearnHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell teacher-app">
+    <aside class="sidebar" aria-label="Teacher navigation">
+      <a href="dashboard.html" class="sidebar-brand"><span class="brand-mark">L</span>LearnHub</a>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">⌂</span>Dashboard</a>
+        <a href="students.html" class="sidebar-link"><span class="sidebar-icon">♙</span>Students</a>
+        <a href="grading.html" class="sidebar-link"><span class="sidebar-icon">✓</span>Grading</a>
+        <a href="space.html" class="sidebar-link"><span class="sidebar-icon">◉</span>My Space</a>
+        <a href="add-course.html" class="sidebar-link"><span class="sidebar-icon">＋</span>Add course</a>
+      </nav>
+      <a href="index.html" class="sidebar-logout"><span class="sidebar-icon">↪</span>Logout</a>
+    </aside>
+    <div class="app-page">
+      <header class="topbar">
+        <span class="topbar-title">Manage course</span>
+        <div class="topbar-actions"><button type="button" class="notification-button" aria-label="Notifications">♧</button><div class="topbar-user"><span class="user-avatar">SA</span><span class="user-details"><strong>Dr. Sara Ali</strong><small>Teacher</small></span></div></div>
+      </header>
+      <main class="container app-content">
+        <a class="back-link" href="dashboard.html">← Teacher dashboard</a>
+        <div id="teacherCourseManager">
+        <section class="teacher-course-overview" aria-labelledby="teacherCourseTitle">
+          <div>
+            <span class="tag" id="teacherCourseSubject"></span>
+            <h1 id="teacherCourseTitle"></h1>
+            <p class="muted" id="teacherCourseDescriptionPreview"></p>
+          </div>
+          <div class="teacher-course-dates">
+            <p><strong>Weekly session</strong><span id="teacherCourseSchedule"></span></p>
+            <p><strong>Course dates</strong><span id="teacherCourseDateRange"></span></p>
+          </div>
+        </section>
+
+        <p class="course-storage-note">Changes are saved in this browser and appear in the student course view in this browser.</p>
+        <p class="course-storage-message" id="courseSaveMessage" role="status" hidden></p>
+
+        <div class="course-editor-layout">
+          <section class="stack">
+            <form class="card card-body course-editor-form" id="courseDetailsForm">
+              <h2>Course description and dates</h2>
+              <label for="teacherCourseDescription">Course description</label>
+              <textarea id="teacherCourseDescription" rows="4" required></textarea>
+              <div class="course-date-fields">
+                <label for="courseStartDate">Start date
+                  <input id="courseStartDate" type="date" required>
+                </label>
+                <label for="courseEndDate">End date
+                  <input id="courseEndDate" type="date" required>
+                </label>
+              </div>
+              <button class="btn" type="submit">Save course details</button>
+            </form>
+
+            <section class="card card-body">
+              <h2>Quizzes and assignments</h2>
+              <p class="muted">Add course work with instructions, a due date, and points.</p>
+              <form class="course-editor-form" id="courseAssessmentForm">
+                <label for="assessmentType">Type
+                  <select id="assessmentType" required>
+                    <option value="quiz">Quiz</option>
+                    <option value="assignment">Assignment</option>
+                  </select>
+                </label>
+                <label for="assessmentTitle">Title
+                  <input id="assessmentTitle" type="text" required>
+                </label>
+                <label for="assessmentDescription">Instructions or description
+                  <textarea id="assessmentDescription" rows="3" required></textarea>
+                </label>
+                <div class="course-date-fields">
+                  <label for="assessmentDueDate">Due date
+                    <input id="assessmentDueDate" type="date" required>
+                  </label>
+                  <label for="assessmentPoints">Points
+                    <input id="assessmentPoints" type="number" min="1" step="1" value="10" required>
+                  </label>
+                </div>
+                <button class="btn" type="submit">Add quiz or assignment</button>
+              </form>
+              <div class="course-item-list" id="teacherAssessmentList"></div>
+            </section>
+          </section>
+
+          <div class="stack">
+            <section class="card card-body">
+              <h2>Course materials</h2>
+              <p class="muted">Add a public link to a PDF or video for students.</p>
+              <form class="course-editor-form" id="courseMaterialForm">
+                <label for="materialTitle">Material title
+                  <input id="materialTitle" type="text" required>
+                </label>
+                <label for="materialType">Material type
+                  <select id="materialType" required>
+                    <option value="pdf">PDF</option>
+                    <option value="video">Video</option>
+                  </select>
+                </label>
+                <label for="materialUrl">Material link
+                  <input id="materialUrl" type="url" placeholder="https://..." required>
+                </label>
+                <button class="btn" type="submit">Add material</button>
+              </form>
+              <div class="course-item-list" id="teacherMaterialList"></div>
+            </section>
+
+            <section class="card card-body">
+              <h2>Lectures</h2>
+              <p class="muted">Add a lecture time and notes for the class.</p>
+              <form class="course-editor-form" id="courseLectureForm">
+                <label for="lectureTitle">Lecture title
+                  <input id="lectureTitle" type="text" required>
+                </label>
+                <label for="lectureDate">Date and time
+                  <input id="lectureDate" type="datetime-local" required>
+                </label>
+                <label for="lectureDescription">Description
+                  <textarea id="lectureDescription" rows="3" required></textarea>
+                </label>
+                <label for="lectureLink">Optional meeting or recording link
+                  <input id="lectureLink" type="url" placeholder="https://...">
+                </label>
+                <button class="btn" type="submit">Add lecture</button>
+              </form>
+              <div class="course-item-list" id="teacherLectureList"></div>
+            </section>
+          </div>
+        </div>
+        </div>
+        <section class="card card-body course-not-found" id="teacherCourseNotFound" hidden>
+          <h1>Course not found</h1>
+          <p class="muted">Choose a course from your teacher dashboard.</p>
+          <a class="btn" href="dashboard.html">Back to dashboard</a>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>

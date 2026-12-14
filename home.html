@@ -13,8 +13,7 @@
       <nav class="sidebar-nav">
         <a href="home.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">⌂</span>Dashboard</a>
         <a href="mycourses.html" class="sidebar-link"><span class="sidebar-icon">▣</span>My Courses</a>
-        <a href="quiz.html" class="sidebar-link"><span class="sidebar-icon">✓</span>Quizzes</a>
-        <a href="task.html" class="sidebar-link"><span class="sidebar-icon">☷</span>Tasks</a>
+        <a href="todo.html" class="sidebar-link"><span class="sidebar-icon">☷</span>To do</a>
         <a href="grades.html" class="sidebar-link"><span class="sidebar-icon">▤</span>Grades</a>
         <a href="space.html" class="sidebar-link"><span class="sidebar-icon">◉</span>Profile</a>
       </nav>
@@ -84,7 +83,7 @@
             <div class="course-progress-label"><span class="muted">Progress</span><strong>60%</strong></div>
             <div class="progress" role="progressbar" aria-label="Intro to Physics progress" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar progress-60"></div></div>
           </div>
-          <a href="course.html" class="btn btn-outline">View course</a>
+          <a href="course.html?subject=physics" class="btn btn-outline">View course</a>
         </div>
       </div>
       <div class="card">
@@ -97,7 +96,7 @@
             <div class="course-progress-label"><span class="muted">Progress</span><strong>35%</strong></div>
             <div class="progress" role="progressbar" aria-label="Algebra Basics progress" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar progress-35"></div></div>
           </div>
-          <a href="course.html" class="btn btn-outline">View course</a>
+          <a href="course.html?subject=algebra" class="btn btn-outline">View course</a>
         </div>
       </div>
       <div class="card">
@@ -110,7 +109,7 @@
             <div class="course-progress-label"><span class="muted">Progress</span><strong>20%</strong></div>
             <div class="progress" role="progressbar" aria-label="English Grammar progress" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar progress-20"></div></div>
           </div>
-          <a href="course.html" class="btn btn-outline">View course</a>
+          <a href="course.html?subject=english" class="btn btn-outline">View course</a>
         </div>
       </div>
         </div>
@@ -119,12 +118,12 @@
       <aside class="panel-card upcoming-tasks" aria-labelledby="upcoming-heading">
         <div class="dashboard-section-heading">
           <h2 id="upcoming-heading">Upcoming tasks</h2>
-          <a href="task.html" class="view-all">View all →</a>
+          <a href="todo.html" class="view-all">View all →</a>
         </div>
         <ul class="upcoming-list">
-          <li><a href="task.html"><span><strong>Lab report</strong><small>Intro to Physics · Due Nov 30</small></span><span class="task-arrow">→</span></a></li>
-          <li><a href="quiz.html"><span><strong>Quiz 1</strong><small>Intro to Physics · 30 minutes</small></span><span class="task-arrow">→</span></a></li>
-          <li><a href="task.html"><span><strong>Practice exercises</strong><small>Algebra Basics · This week</small></span><span class="task-arrow">→</span></a></li>
+          <li><a href="task.html?subject=physics"><span><strong>Lab report</strong><small>Intro to Physics · Due Nov 30</small></span><span class="task-arrow">→</span></a></li>
+          <li><a href="quiz.html?subject=physics"><span><strong>Quiz 1</strong><small>Intro to Physics · 30 minutes</small></span><span class="task-arrow">→</span></a></li>
+          <li><a href="task.html?subject=algebra"><span><strong>Practice set</strong><small>Algebra Basics · Due Dec 18</small></span><span class="task-arrow">→</span></a></li>
         </ul>
       </aside>
     </div>

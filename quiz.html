@@ -13,8 +13,7 @@
       <nav class="sidebar-nav">
         <a href="home.html" class="sidebar-link"><span class="sidebar-icon">⌂</span>Dashboard</a>
         <a href="mycourses.html" class="sidebar-link"><span class="sidebar-icon">▣</span>My Courses</a>
-        <a href="quiz.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">✓</span>Quizzes</a>
-        <a href="task.html" class="sidebar-link"><span class="sidebar-icon">☷</span>Tasks</a>
+        <a href="todo.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">☷</span>To do</a>
         <a href="grades.html" class="sidebar-link"><span class="sidebar-icon">▤</span>Grades</a>
         <a href="space.html" class="sidebar-link"><span class="sidebar-icon">◉</span>Profile</a>
       </nav>
@@ -22,22 +21,24 @@
     </aside>
     <div class="app-page">
       <header class="topbar">
-        <span class="topbar-title">Quiz 1 · Intro to Physics</span>
+        <span class="topbar-title" id="quizTopbarTitle">Quiz 1 · Intro to Physics</span>
         <div class="topbar-actions"><span class="timer" id="timer">Time left 30:00</span><button type="button" class="notification-button" aria-label="Notifications">♧</button><div class="topbar-user"><span class="user-avatar">SA</span><span class="user-details"><strong>Sara Ali</strong><small>Student</small></span></div></div>
       </header>
   <main class="container app-content reading-width">
-    <form id="quizForm" action="grades.html">
+    <p class="course-storage-message" data-course-storage-message role="status" hidden></p>
+    <form id="quizForm" action="subject-grades.html?subject=physics">
+      <p class="muted" id="quizInstructions"></p>
       <div class="card question">
-        <h3>Question 1 · Choose one (2 points)</h3>
-        <p>What is the unit of force?</p>
-        <label class="check"><input type="radio" name="q1" value="joule"> Joule</label>
-        <label class="check"><input type="radio" name="q1" value="newton"> Newton</label>
-        <label class="check"><input type="radio" name="q1" value="watt"> Watt</label>
+        <h3 id="quizQuestion1Title">Question 1 · Choose one (2 points)</h3>
+        <p id="quizQuestion1Prompt">What is the unit of force?</p>
+        <label class="check"><input type="radio" name="q1" value="joule"><span id="quizChoice1">Joule</span></label>
+        <label class="check"><input type="radio" name="q1" value="newton"><span id="quizChoice2">Newton</span></label>
+        <label class="check"><input type="radio" name="q1" value="watt"><span id="quizChoice3">Watt</span></label>
       </div>
 
       <div class="card question">
-        <h3>Question 2 · Written (5 points)</h3>
-        <p>Explain Newton's second law.</p>
+        <h3 id="quizQuestion2Title">Question 2 · Written (5 points)</h3>
+        <p id="quizQuestion2Prompt">Explain Newton's second law.</p>
         <textarea name="q2" rows="5" aria-label="Your answer"></textarea>
       </div>
 

@@ -13,8 +13,7 @@
       <nav class="sidebar-nav">
         <a href="home.html" class="sidebar-link"><span class="sidebar-icon">⌂</span>Dashboard</a>
         <a href="mycourses.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">▣</span>My Courses</a>
-        <a href="quiz.html" class="sidebar-link"><span class="sidebar-icon">✓</span>Quizzes</a>
-        <a href="task.html" class="sidebar-link"><span class="sidebar-icon">☷</span>Tasks</a>
+        <a href="todo.html" class="sidebar-link"><span class="sidebar-icon">☷</span>To do</a>
         <a href="grades.html" class="sidebar-link"><span class="sidebar-icon">▤</span>Grades</a>
         <a href="space.html" class="sidebar-link"><span class="sidebar-icon">◉</span>Profile</a>
       </nav>
@@ -26,34 +25,43 @@
         <div class="topbar-actions"><button type="button" class="notification-button" aria-label="Notifications">♧</button><div class="topbar-user"><span class="user-avatar">SA</span><span class="user-details"><strong>Sara Ali</strong><small>Student</small></span></div></div>
       </header>
   <main class="container app-content">
-    <p><span class="tag">Physics</span> <span class="tag tag-gray">Enrolled</span></p>
-    <h1>Intro to Physics</h1>
-    <p class="muted">by <a href="space.html">Dr. Sara Ali</a></p>
-
-    <div class="two-cols">
-      <div class="stack">
-        <img class="card" src="images/video-preview.jpg" alt="Lesson preview">
-        <div class="card card-body">
-          <h2>Materials</h2>
-          <div class="lesson"><span class="tag">Video</span> 1. Motion basics</div>
-          <div class="lesson"><span class="tag">PDF</span> 2. Lecture notes</div>
-          <div class="lesson"><span class="tag">Video</span> 3. Forces</div>
+        <p class="course-storage-message" id="studentCourseMessage" role="status" hidden></p>
+    <div id="studentCourseDetails">
+      <p><span class="tag" id="studentCourseSubject">Physics</span> <span class="tag tag-gray">Enrolled</span></p>
+      <h1 id="studentCourseTitle">Intro to Physics</h1>
+      <p class="muted">by <a href="space.html" id="studentCourseTeacher">Dr. Sara Ali</a></p>
+      <p class="muted course-description" id="studentCourseDescription"></p>
+      <section class="course-schedule-card" aria-label="Course schedule and dates">
+        <p><strong>Weekly session</strong><span id="studentWeeklySession"></span></p>
+        <p><strong>Course dates</strong><span id="studentCourseDateRange"></span></p>
+      </section>
+      <div class="two-cols course-content-layout">
+        <div class="stack">
+          <img class="card" src="images/video-preview.jpg" alt="Course lesson preview" id="studentCoursePreview">
+          <div class="card card-body">
+            <h2>Materials</h2>
+            <div class="course-item-list" id="studentMaterialList"></div>
+          </div>
+          <div class="card card-body">
+            <h2>Lectures</h2>
+            <div class="course-item-list" id="studentLectureList"></div>
+          </div>
         </div>
-      </div>
 
-      <div class="stack course-actions">
-        <div class="card card-body course-action">
-          <h2>Quiz 1</h2>
-          <p class="muted">30 minutes · one attempt</p>
-          <a href="quiz.html" class="btn">Start quiz</a>
-        </div>
-        <div class="card card-body course-action">
-          <h2>Task 1</h2>
-          <p class="muted">Due 30 Nov</p>
-          <a href="task.html" class="btn btn-outline">Open task</a>
+        <div class="stack course-actions">
+          <div class="card card-body">
+            <h2>Quizzes and assignments</h2>
+            <p class="muted">Course work and due dates from your teacher.</p>
+            <div class="course-item-list" id="studentAssessmentList"></div>
+          </div>
         </div>
       </div>
     </div>
+    <section class="card card-body course-not-found" id="studentCourseNotFound" hidden>
+      <h1>Course not found</h1>
+      <p class="muted">Choose one of your enrolled courses to continue.</p>
+      <a class="btn" href="mycourses.html">Back to my courses</a>
+    </section>
   </main>
     </div>
   </div>

@@ -13,8 +13,7 @@
       <nav class="sidebar-nav">
         <a href="home.html" class="sidebar-link"><span class="sidebar-icon">⌂</span>Dashboard</a>
         <a href="mycourses.html" class="sidebar-link"><span class="sidebar-icon">▣</span>My Courses</a>
-        <a href="quiz.html" class="sidebar-link"><span class="sidebar-icon">✓</span>Quizzes</a>
-        <a href="task.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">☷</span>Tasks</a>
+        <a href="todo.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">☷</span>To do</a>
         <a href="grades.html" class="sidebar-link"><span class="sidebar-icon">▤</span>Grades</a>
         <a href="space.html" class="sidebar-link"><span class="sidebar-icon">◉</span>Profile</a>
       </nav>
@@ -22,21 +21,22 @@
     </aside>
     <div class="app-page">
       <header class="topbar">
-        <span class="topbar-title">Tasks</span>
+        <span class="topbar-title">Assignment · <span id="taskCourseTitle">Intro to Physics</span></span>
         <div class="topbar-actions"><button type="button" class="notification-button" aria-label="Notifications">♧</button><div class="topbar-user"><span class="user-avatar">SA</span><span class="user-details"><strong>Sara Ali</strong><small>Student</small></span></div></div>
       </header>
   <main class="container app-content reading-width">
-    <h1>Task 1 · Lab report</h1>
-    <p class="muted">Due 30 Nov, 23:59 · Max score 20</p>
+    <p class="course-storage-message" data-course-storage-message role="status" hidden></p>
+    <h1 id="taskTitle">Task 1 · Lab report</h1>
+    <p class="muted" id="taskDue">Due 30 Nov, 23:59 · Max score 20</p>
 
     <div class="card card-body section-gap">
       <h2>Instructions</h2>
-      <p>Describe the experiment and attach your report as one file.</p>
+      <p id="taskInstructions">Describe the experiment and attach your report as one file.</p>
     </div>
 
     <div class="card card-body section-gap">
       <h2>Your submission</h2>
-      <form action="grades.html">
+      <form id="taskForm" action="subject-grades.html?subject=physics">
         <label>Choose a file
           <input type="file" id="taskFile" required>
         </label>
@@ -47,7 +47,7 @@
 
     <div class="card card-body section-gap">
       <h2>Status</h2>
-      <p><span class="tag">Submitted</span> <span class="tag tag-warn">Late</span> report.pdf</p>
+      <p><span class="tag" id="taskSubmittedStatus">Submitted</span> <span class="tag tag-warn" id="taskLateStatus">Late</span> <span id="taskFileStatus">report.pdf</span></p>
       <p class="muted">You can replace your file only before the deadline.</p>
       <button class="btn" disabled>Replace file</button>
     </div>

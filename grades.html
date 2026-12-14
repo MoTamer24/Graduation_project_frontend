@@ -13,8 +13,7 @@
       <nav class="sidebar-nav">
         <a href="home.html" class="sidebar-link"><span class="sidebar-icon">⌂</span>Dashboard</a>
         <a href="mycourses.html" class="sidebar-link"><span class="sidebar-icon">▣</span>My Courses</a>
-        <a href="quiz.html" class="sidebar-link"><span class="sidebar-icon">✓</span>Quizzes</a>
-        <a href="task.html" class="sidebar-link"><span class="sidebar-icon">☷</span>Tasks</a>
+        <a href="todo.html" class="sidebar-link"><span class="sidebar-icon">☷</span>To do</a>
         <a href="grades.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">▤</span>Grades</a>
         <a href="space.html" class="sidebar-link"><span class="sidebar-icon">◉</span>Profile</a>
       </nav>
@@ -22,31 +21,76 @@
     </aside>
     <div class="app-page">
       <header class="topbar">
-        <span class="topbar-title">My Grades</span>
+        <span class="topbar-title">My grades</span>
         <div class="topbar-actions"><button type="button" class="notification-button" aria-label="Notifications">♧</button><div class="topbar-user"><span class="user-avatar">SA</span><span class="user-details"><strong>Sara Ali</strong><small>Student</small></span></div></div>
       </header>
-  <main class="container app-content reading-width">
-    <h1>Intro to Physics · My grades</h1>
+      <main class="container app-content">
+        <div class="teacher-section-heading">
+          <div>
+            <h1>My grades</h1>
+            <p class="muted">See your overall progress or open a subject for individual results.</p>
+          </div>
+        </div>
 
-    <div class="card card-body section-gap">
-      <div class="grade-row">
-        <h2>Quiz 1</h2>
-        <span class="tag">Graded</span>
-        <span class="spacer"></span>
-        <span class="score">6 / 7</span>
-      </div>
-      <p class="muted">Teacher note: Good answer, add the formula next time.</p>
-    </div>
+        <section class="overall-grade-card card" aria-label="Overall grade: 86 percent">
+          <div>
+            <span class="muted">Overall grade</span>
+            <p class="overall-grade-value">86%</p>
+            <p class="muted">Average across your graded subjects</p>
+          </div>
+          <div class="overall-grade-progress">
+            <div class="progress" role="progressbar" aria-label="Overall grade" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar progress-86"></div>
+            </div>
+            <span>3 subjects</span>
+          </div>
+        </section>
 
-    <div class="card card-body section-gap">
-      <div class="grade-row">
-        <h2>Task 1</h2>
-        <span class="tag tag-gray">Waiting for teacher</span>
-        <span class="spacer"></span>
-        <span class="score">- / 20</span>
-      </div>
-    </div>
-  </main>
+        <section class="subject-grades-section" aria-labelledby="subjectGradesHeading">
+          <div class="dashboard-section-heading">
+            <h2 id="subjectGradesHeading">Grades by subject</h2>
+            <span class="muted">Select a subject to see quiz and assignment results.</span>
+          </div>
+          <div class="subject-grade-list">
+            <a class="subject-grade-card" href="subject-grades.html?subject=physics">
+              <span class="subject-grade-main">
+                <span class="tag">Physics</span>
+                <strong>Intro to Physics</strong>
+                <span class="muted">1 quiz graded · 1 assignment waiting</span>
+              </span>
+              <span class="subject-grade-score">
+                <strong>86%</strong>
+                <span class="progress" role="progressbar" aria-label="Intro to Physics grade" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar progress-86"></span></span>
+              </span>
+              <span class="subject-grade-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="subject-grade-card" href="subject-grades.html?subject=algebra">
+              <span class="subject-grade-main">
+                <span class="tag">Math</span>
+                <strong>Algebra Basics</strong>
+                <span class="muted">1 quiz · 1 assignment graded</span>
+              </span>
+              <span class="subject-grade-score">
+                <strong>90%</strong>
+                <span class="progress" role="progressbar" aria-label="Algebra Basics grade" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar progress-90"></span></span>
+              </span>
+              <span class="subject-grade-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="subject-grade-card" href="subject-grades.html?subject=english">
+              <span class="subject-grade-main">
+                <span class="tag">English</span>
+                <strong>English Grammar</strong>
+                <span class="muted">1 quiz · 1 assignment graded</span>
+              </span>
+              <span class="subject-grade-score">
+                <strong>83%</strong>
+                <span class="progress" role="progressbar" aria-label="English Grammar grade" aria-valuenow="83" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar progress-83"></span></span>
+              </span>
+              <span class="subject-grade-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </section>
+      </main>
     </div>
   </div>
   <script src="js/script.js"></script>

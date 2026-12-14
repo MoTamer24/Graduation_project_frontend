@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To do | LearnHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell student-app">
+    <aside class="sidebar" aria-label="Student navigation">
+      <a href="home.html" class="sidebar-brand"><span class="brand-mark">L</span>LearnHub</a>
+      <nav class="sidebar-nav">
+        <a href="home.html" class="sidebar-link"><span class="sidebar-icon">⌂</span>Dashboard</a>
+        <a href="mycourses.html" class="sidebar-link"><span class="sidebar-icon">▣</span>My Courses</a>
+        <a href="todo.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">☷</span>To do</a>
+        <a href="grades.html" class="sidebar-link"><span class="sidebar-icon">▤</span>Grades</a>
+        <a href="space.html" class="sidebar-link"><span class="sidebar-icon">◉</span>Profile</a>
+      </nav>
+      <a href="index.html" class="sidebar-logout"><span class="sidebar-icon">↪</span>Logout</a>
+    </aside>
+    <div class="app-page">
+      <header class="topbar">
+        <span class="topbar-title">To do</span>
+        <div class="topbar-actions"><button type="button" class="notification-button" aria-label="Notifications">♧</button><div class="topbar-user"><span class="user-avatar">SA</span><span class="user-details"><strong>Sara Ali</strong><small>Student</small></span></div></div>
+      </header>
+      <main class="container app-content">
+        <div class="teacher-section-heading todo-heading">
+          <div>
+            <h1>Quizzes and assignments</h1>
+            <p class="muted">Keep track of work due across your courses.</p>
+          </div>
+          <div class="todo-filters" aria-label="Filter to-do items">
+            <label for="todoTypeFilter">Type
+              <select id="todoTypeFilter">
+                <option value="all">All work</option>
+                <option value="quiz">Quizzes</option>
+                <option value="assignment">Assignments</option>
+              </select>
+            </label>
+            <label for="todoSubjectFilter">Subject
+              <select id="todoSubjectFilter">
+                <option value="all">All subjects</option>
+                <option value="physics">Physics</option>
+                <option value="algebra">Math</option>
+                <option value="english">English</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="course-storage-message" id="todoStorageMessage" role="status" hidden></p>
+        <div class="todo-list" id="todoList"></div>
+        <p class="empty-todo muted" id="emptyTodo" hidden>No quizzes or assignments match these filters.</p>
+      </main>
+    </div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
