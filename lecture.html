@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture | LearnHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell student-app">
+    <aside class="sidebar" aria-label="Student navigation">
+      <a href="home.html" class="sidebar-brand"><span class="brand-mark">L</span>LearnHub</a>
+      <nav class="sidebar-nav">
+        <a href="home.html" class="sidebar-link"><span class="sidebar-icon">⌂</span>Dashboard</a>
+        <a href="mycourses.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">▣</span>My Courses</a>
+        <a href="todo.html" class="sidebar-link"><span class="sidebar-icon">☷</span>To do</a>
+        <a href="grades.html" class="sidebar-link"><span class="sidebar-icon">▤</span>Grades</a>
+        <a href="space.html" class="sidebar-link"><span class="sidebar-icon">◉</span>Profile</a>
+      </nav>
+      <a href="index.html" class="sidebar-logout"><span class="sidebar-icon">↪</span>Logout</a>
+    </aside>
+    <div class="app-page">
+      <header class="topbar">
+        <span class="topbar-title">Lecture</span>
+        <div class="topbar-actions"><button type="button" class="notification-button" aria-label="Notifications">♧</button><div class="topbar-user"><span class="user-avatar">SA</span><span class="user-details"><strong>Sara Ali</strong><small>Student</small></span></div></div>
+      </header>
+      <main class="container app-content">
+        <a class="back-link" id="lectureBackLink" href="mycourses.html">← Back to course</a>
+        <p class="course-storage-message" id="lectureStorageMessage" role="status" hidden></p>
+        <div id="lectureDetails">
+          <p>
+            <span class="tag" id="lectureSubject">Physics</span>
+            <a class="tag tag-gray" id="lectureCourseLabel" href="course.html">Intro to Physics</a>
+          </p>
+          <h1 id="lectureTitle">Lecture title</h1>
+          <p class="muted" id="lectureMeta"></p>
+          <p class="course-description" id="lectureDescription"></p>
+
+          <div class="lecture-page-layout">
+            <section class="card card-body lecture-player-card" aria-labelledby="lectureVideoHeading">
+              <h2 id="lectureVideoHeading">Main video</h2>
+              <div class="lecture-player" id="lectureVideoMount"></div>
+            </section>
+
+            <aside class="stack">
+              <section class="card card-body" aria-labelledby="lectureMaterialsHeading">
+                <h2 id="lectureMaterialsHeading">Lecture materials</h2>
+                <div class="lecture-material-list" id="lectureMaterialList"></div>
+              </section>
+
+              <section class="card card-body" aria-labelledby="lectureQuizHeading">
+                <h2 id="lectureQuizHeading">Quiz</h2>
+                <div id="lectureQuizPanel"></div>
+              </section>
+            </aside>
+          </div>
+
+          <nav class="lecture-pager" id="lecturePager" aria-label="Lecture navigation"></nav>
+        </div>
+
+        <section class="card card-body course-not-found" id="lectureNotFound" hidden>
+          <h1>Lecture not found</h1>
+          <p class="muted">This lecture may have been removed or the link is incomplete.</p>
+          <a class="btn" id="lectureNotFoundLink" href="mycourses.html">Back to my courses</a>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
